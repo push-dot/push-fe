@@ -43,7 +43,7 @@ export type BotLimit = {
 export type BotList = { data: Bot[]; limit?: BotLimit }
 
 /** A site the bot reads without asking. `kind` says what the user allowed it for (BotProfileAllowed). */
-export type AllowedSite = { id: string; host: string; allowedAt: string; kind: 'posting' | 'company' }
+export type AllowedSite = { id: string; host: string; allowedAt: string; kind: 'posting' | 'company' | 'other' }
 
 export type BotDetail = Bot & {
   posting: { id: string; title: string; deadline: string | null; closed: boolean } | null
@@ -200,6 +200,25 @@ export type MaterialsPage = {
 }
 
 export type MaterialDetail = Material & { usedBy: BotRef[] }
+
+export type BotScheduleCadence = 'DAILY' | 'WEEKDAYS' | 'WEEKLY'
+
+/** A prompt the bot runs on its own. `hour` and `weekday` (0 Sunday) are Korea time; `weekday` is set only for WEEKLY. */
+export type BotSchedule = {
+  id: string
+  botId: string
+  prompt: string
+  cadence: BotScheduleCadence
+  hour: number
+  weekday: number | null
+  enabled: boolean
+  nextRunAt: string
+  lastRunAt: string | null
+  lastError: string | null
+}
+
+export type CreateBotScheduleBody = { prompt: string; cadence: BotScheduleCadence; hour: number; weekday?: number }
+export type UpdateBotScheduleBody = Partial<CreateBotScheduleBody> & { enabled?: boolean }
 
 /** One row of `GET /bots/{id}/site-grants`; the body is `{ data: BotSiteGrant[] }`. */
 export type BotSiteGrant = { host: string; kind: 'posting' | 'company' | 'other'; grantedAt: string }

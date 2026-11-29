@@ -182,6 +182,9 @@ export type AppNotification = {
 export type WebNotificationType = NotificationType
 export type WebNotification = AppNotification
 
+/** One fact the bots keep about the user across bots and threads (GET /me/memories). */
+export type UserMemory = { id: string; text: string; createdAt: string; updatedAt: string }
+
 export type Settings = {
   notifyDeadline: boolean
   notifyOffer: boolean
@@ -435,6 +438,10 @@ export type TossTopupConfirmResult = { creditsAdded: number; receiptUrl: string 
 export type PendingAuth = { pendingToken: string; expiresIn: number }
 export type AuthResult = Session | PendingAuth
 export type PhoneCodeSent = { cooldownSeconds: number; expiresAt: string }
+export type Contact = { phone: string | null; email: string | null; loginEmail: string | null }
+export type ContactPhoneResult = { phone: string; moved?: { documents: number; files: number } }
+export type ContactEmailSent = { email: string; verified: true } | PhoneCodeSent
+export type ContactMissing = 'PHONE' | 'EMAIL'
 export type PhoneVerifyResult = Session & { created: boolean; linked?: boolean; provider?: string }
 
 export type Session = {
@@ -516,6 +523,8 @@ export type ApplicantDetail = {
   applicant?: {
     displayName: string
     email: string
+    /** The verified contact phone (E.164), or null. */
+    phone?: string | null
     headline: string
     careers: Partial<Career>[]
     skills: string[]
@@ -526,6 +535,26 @@ export type ApplicantDetail = {
     /** When the submitted profile was captured. Null when profileSource is CURRENT. */
     capturedAt: string | null
   }
+  /** The company agent's latest document review of this application. It marks what to check; it never decides. */
+  aiReview?: ApplicantAiReview | null
+  /** The company agent's latest interview kit for this application. */
+  interviewKit?: ApplicantInterviewKit | null
+}
+
+export type ApplicantAiReview = {
+  id: string
+  conversationId: string
+  createdAt: string
+  summary: string
+  matches: { requirement: string; status: 'MET' | 'PARTIAL' | 'MISSING'; evidence: string | null }[]
+  flags: { title: string; level: 'CHECK' | 'SUPPORTED' | 'UNKNOWN'; reason: string; quote: string | null }[]
+}
+
+export type ApplicantInterviewKit = {
+  id: string
+  conversationId: string
+  createdAt: string
+  questions: { text: string; verify: string; goodSignals: string[]; cautionSignals: string[]; fromFlag: string | null }[]
 }
 
 /** 404/409 details when an invite link has expired. inviterName is empty when that member is gone. */
