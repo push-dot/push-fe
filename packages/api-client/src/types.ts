@@ -96,6 +96,8 @@ export type Profile = {
   followingCount?: number
   postCount?: number
   resumeSourceId: string | null
+  /** The owner's company mail verification, linked to a business-verified company: the "{name} 재직 인증" badge. */
+  verifiedCompany?: { name: string } | null
   updatedAt: string
   following?: boolean
   offered?: boolean
@@ -442,6 +444,15 @@ export type Contact = { phone: string | null; email: string | null; loginEmail: 
 export type ContactPhoneResult = { phone: string; moved?: { documents: number; files: number } }
 export type ContactEmailSent = { email: string; verified: true } | PhoneCodeSent
 export type ContactMissing = 'PHONE' | 'EMAIL'
+/** A personal account's verified company mail (GET me/company-verification). companyName is the linked business-verified company, or null. */
+export type CompanyVerification = {
+  email: string
+  emailDomain: string
+  companyName: string | null
+  verifiedAt: string
+  expiresAt: string
+  expired: boolean
+}
 export type PhoneVerifyResult = Session & { created: boolean; linked?: boolean; provider?: string }
 
 export type Session = {

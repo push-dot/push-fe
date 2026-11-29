@@ -6,7 +6,7 @@ import type {
   AccessMode, AccountType, AiOptions, ApprovalResolution, ArchivedDocument, CompanyInvite, UpdateCompanyInput, ChatIntent, GenerateDocumentInput, JobAccepted, QueueJob, UploadedSource, AppNotification, ApplicantCounts, ApplicantDetail, ApplicantSummary, Application, ApplicationStage, BillingStatus,
   CalendarEvent, Comment, CreateCalendarEventInput, GoogleIntegration, Company, CompanyBillingStatus, CompanyMember, TossBillingAuth, TossBillingConfirmInput, TossBillingConfirmResult, TossTopupConfirmInput, TossTopupConfirmResult, TossTopupOrder, CompanyPosting, Consent, Conversation, ConversationAttachment, CreatePostingInput,
   AuthResult, BlockedUser, ConversationListItem, DataEnvelope, EmailSignupInput, EmployerPlan, EmployerStage, LedgerEntry, LinkKind, ListEnvelope, Me, Message, ConversationTurn,
-  InvitePreview, Offer, MyPostsParams, OfferMessage, PageParams, Contact, ContactEmailSent, ContactPhoneResult, PhoneCodeSent, PhoneVerifyResult, Post, PostCategory, PostsListParams, ProfileDraft, Posting, PostingDetail, PostingFilters, Profile, ResumeDocument,
+  InvitePreview, Offer, MyPostsParams, OfferMessage, PageParams, CompanyVerification, Contact, ContactEmailSent, ContactPhoneResult, PhoneCodeSent, PhoneVerifyResult, Post, PostCategory, PostsListParams, ProfileDraft, Posting, PostingDetail, PostingFilters, Profile, ResumeDocument,
   ProfileChange, ProfileFilters, SearchTrending, Session, Settings, UserMemory, SignupTermsInput, Source, SourceItem, StreamEvent, Tone, UpdatePostingInput, UserLink, VerifyIapInput, VerifyIapResult,
   WebNotification,
 } from './types'
@@ -129,6 +129,13 @@ export const createApi = (c: Client) => ({
     sendContactEmail: (email: string) => unwrap(c.post<DataEnvelope<ContactEmailSent>>('me/contact/email/send', { body: { email } })),
     verifyContactEmail: (email: string, code: string) =>
       unwrap(c.post<DataEnvelope<{ email: string; verified: true }>>('me/contact/email', { body: { email, code } })),
+    // Personal accounts only (403 for employers). Free mail is 422 FREE_MAIL_DOMAIN; a mail another account verified is 409 EMAIL_IN_USE.
+    companyVerification: () => unwrap(c.get<DataEnvelope<CompanyVerification | null>>('me/company-verification')),
+    sendCompanyVerificationEmail: (email: string) =>
+      unwrap(c.post<DataEnvelope<PhoneCodeSent>>('me/company-verification/email', { body: { email } })),
+    verifyCompany: (email: string, code: string) =>
+      unwrap(c.post<DataEnvelope<CompanyVerification>>('me/company-verification', { body: { email, code } })),
+    removeCompanyVerification: () => c.delete<void>('me/company-verification'),
     deleteAccount: (body?: { appleAuthorizationCode?: string }) => c.delete<void>('me', body ? { body } : undefined),
     profile: () => unwrap(c.get<DataEnvelope<Profile>>('me/profile')),
     updateProfile: (patch: Partial<Profile> & { avatarKey?: string }) =>
