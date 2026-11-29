@@ -83,6 +83,27 @@ describe('employer api', () => {
     expect(bodyOf(hits[0]!)).toEqual({ email: 'a@push.app', code: '123456' })
   })
 
+  it('posts the signup steps with the token', async () => {
+    const { api, hits } = harness((request) =>
+      new URL(request.url).pathname.endsWith('/business')
+        ? json(200, { data: { bNo: '1234567890', name: '푸시', legalName: null } })
+        : new URL(request.url).pathname.endsWith('/send')
+          ? json(202, { data: { cooldownSeconds: 168, expiresAt: '2026-10-21T00:03:00Z' } })
+          : json(200, { data: { phone: '+821012345678' } }),
+    )
+    const business = { bNo: '1234567890', startDt: '20200101', pNm: '김대표', bNm: '푸시' }
+    await expect(api.auth.emailSignupBusiness('tok', business)).resolves.toEqual({ bNo: '1234567890', name: '푸시', legalName: null })
+    await expect(api.auth.emailSignupPhoneSend('tok', '+821012345678')).resolves.toEqual({ cooldownSeconds: 168, expiresAt: '2026-10-21T00:03:00Z' })
+    await expect(api.auth.emailSignupPhone('tok', '+821012345678', '123456')).resolves.toEqual({ phone: '+821012345678' })
+    expect(hits.map((hit) => new URL(hit.url).pathname)).toEqual([
+      '/api/v1/auth/email/signup/business',
+      '/api/v1/auth/email/signup/phone/send',
+      '/api/v1/auth/email/signup/phone',
+    ])
+    expect(bodyOf(hits[0]!)).toEqual({ token: 'tok', ...business })
+    expect(bodyOf(hits[2]!)).toEqual({ token: 'tok', phone: '+821012345678', code: '123456' })
+  })
+
   it('posts company verify fields and returns the company', async () => {
     const { api, hits } = harness(() => json(201, { data: company }))
     await expect(

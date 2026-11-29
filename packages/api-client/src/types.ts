@@ -440,6 +440,8 @@ export type TossTopupConfirmResult = { creditsAdded: number; receiptUrl: string 
 export type PendingAuth = { pendingToken: string; expiresIn: number }
 export type AuthResult = Session | PendingAuth
 export type PhoneCodeSent = { cooldownSeconds: number; expiresAt: string }
+
+export type BusinessInput = { bNo: string; startDt: string; pNm: string; bNm: string }
 export type Contact = { phone: string | null; email: string | null; loginEmail: string | null }
 export type ContactPhoneResult = { phone: string; moved?: { documents: number; files: number } }
 export type ContactEmailSent = { email: string; verified: true } | PhoneCodeSent

@@ -5,7 +5,7 @@ import { TERMINAL_STREAM_EVENTS } from './constants'
 import type {
   AccessMode, AccountType, AiOptions, ApprovalResolution, ArchivedDocument, CompanyInvite, UpdateCompanyInput, ChatIntent, GenerateDocumentInput, JobAccepted, QueueJob, UploadedSource, AppNotification, ApplicantCounts, ApplicantDetail, ApplicantSummary, Application, ApplicationStage, BillingStatus,
   CalendarEvent, Comment, CreateCalendarEventInput, GoogleIntegration, Company, CompanyBillingStatus, CompanyMember, TossBillingAuth, TossBillingConfirmInput, TossBillingConfirmResult, TossTopupConfirmInput, TossTopupConfirmResult, TossTopupOrder, CompanyPosting, Consent, Conversation, ConversationAttachment, CreatePostingInput,
-  AuthResult, BlockedUser, ConversationListItem, DataEnvelope, EmailSignupInput, EmployerPlan, EmployerStage, LedgerEntry, LinkKind, ListEnvelope, Me, Message, ConversationTurn,
+  AuthResult, BlockedUser, BusinessInput, ConversationListItem, DataEnvelope, EmailSignupInput, EmployerPlan, EmployerStage, LedgerEntry, LinkKind, ListEnvelope, Me, Message, ConversationTurn,
   InvitePreview, Offer, MyPostsParams, OfferMessage, PageParams, CompanyVerification, Contact, ContactEmailSent, ContactPhoneResult, PhoneCodeSent, PhoneVerifyResult, Post, PostCategory, PostsListParams, ProfileDraft, Posting, PostingDetail, PostingFilters, Profile, ResumeDocument,
   ProfileChange, ProfileFilters, SearchTrending, Session, Settings, UserMemory, SignupTermsInput, Source, SourceItem, StreamEvent, Tone, UpdatePostingInput, UserLink, VerifyIapInput, VerifyIapResult,
   WebNotification,
@@ -37,6 +37,14 @@ export const createApi = (c: Client) => ({
     // Spends a right code and returns the single-use token emailVerify takes with the password.
     emailSignupCode: (email: string, code: string) =>
       unwrap(c.post<DataEnvelope<{ token: string }>>('auth/email/signup/code', { body: { email, code } })),
+    // The signup token from emailSignupCode carries the steps in order: business, phone send, phone code, then emailVerify.
+    emailSignupBusiness: (token: string, body: BusinessInput) =>
+      unwrap(c.post<DataEnvelope<{ bNo: string; name: string; legalName: string | null }>>('auth/email/signup/business', { body: { token, ...body } })),
+    emailSignupPhoneSend: (token: string, phone: string) =>
+      unwrap(c.post<DataEnvelope<PhoneCodeSent>>('auth/email/signup/phone/send', { body: { token, phone } })),
+    emailSignupPhone: (token: string, phone: string, code: string) =>
+      unwrap(c.post<DataEnvelope<{ phone: string }>>('auth/email/signup/phone', { body: { token, phone, code } })),
+    // With the steps done this creates the EMPLOYER account as ADMIN of its verified company and logs in.
     emailVerify: (token: string, password: string) =>
       unwrap(c.post<DataEnvelope<Session>>('auth/email/verify', { body: { token, password } })),
     emailLogin: (email: string, password: string) =>
@@ -331,7 +339,7 @@ export const createApi = (c: Client) => ({
   },
 
   companies: {
-    verify: (body: { bNo: string; startDt: string; pNm: string; bNm: string }) =>
+    verify: (body: BusinessInput) =>
       unwrap(c.post<DataEnvelope<Company>>('companies/verify', { body })),
     me: () => unwrap(c.get<DataEnvelope<Company>>('companies/me')),
     update: (body: UpdateCompanyInput) => unwrap(c.patch<DataEnvelope<Company>>('companies/me', { body })),
