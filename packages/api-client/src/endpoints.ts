@@ -44,6 +44,10 @@ export const createApi = (c: Client) => ({
       unwrap(c.post<DataEnvelope<PhoneCodeSent>>('auth/email/signup/phone/send', { body: { token, phone } })),
     emailSignupPhone: (token: string, phone: string, code: string) =>
       unwrap(c.post<DataEnvelope<{ phone: string }>>('auth/email/signup/phone', { body: { token, phone, code } })),
+    email: {
+      // shortcut: push-be no longer serves this route (401); kept so the fo-web pinned in push-fe compiles until it moves to the signup code flow, then delete it.
+      resendVerify: (email: string) => c.post<void>('auth/email/verify/resend', { body: { email } }),
+    },
     // With the steps done this creates the EMPLOYER account as ADMIN of its verified company and logs in.
     emailVerify: (token: string, password: string) =>
       unwrap(c.post<DataEnvelope<Session>>('auth/email/verify', { body: { token, password } })),
