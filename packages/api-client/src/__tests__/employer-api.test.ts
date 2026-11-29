@@ -46,14 +46,14 @@ const session = {
 
 describe('employer api', () => {
   it('posts email signup with account type, the terms agreement, and optional consent', async () => {
-    const { api, hits } = harness(() => noContent(202))
-    await api.auth.emailSignup({
+    const { api, hits } = harness(() => json(202, { data: { cooldownSeconds: 60, expiresAt: '2026-10-21T00:10:00Z' } }))
+    await expect(api.auth.emailSignup({
       email: 'a@push.app',
       accountType: 'EMPLOYER',
       displayName: '김서준',
       agreeTerms: true,
       consentReference: true,
-    })
+    })).resolves.toEqual({ cooldownSeconds: 60, expiresAt: '2026-10-21T00:10:00Z' })
     await api.auth.emailSignup({
       email: 'b@push.app',
       accountType: 'PERSONAL',
@@ -75,12 +75,12 @@ describe('employer api', () => {
     })
   })
 
-  it('resends a verification mail and reads a 204 as success', async () => {
-    const { api, hits } = harness(() => noContent(204))
-    await expect(api.auth.email.resendVerify('a@push.app')).resolves.toBeUndefined()
+  it('trades a signup code for the verify token', async () => {
+    const { api, hits } = harness(() => json(200, { data: { token: 'tok' } }))
+    await expect(api.auth.emailSignupCode('a@push.app', '123456')).resolves.toEqual({ token: 'tok' })
     expect(hits[0]).toMatchObject({ method: 'POST' })
-    expect(new URL(hits[0]!.url).pathname).toBe('/api/v1/auth/email/verify/resend')
-    expect(bodyOf(hits[0]!)).toEqual({ email: 'a@push.app' })
+    expect(new URL(hits[0]!.url).pathname).toBe('/api/v1/auth/email/signup/code')
+    expect(bodyOf(hits[0]!)).toEqual({ email: 'a@push.app', code: '123456' })
   })
 
   it('posts company verify fields and returns the company', async () => {

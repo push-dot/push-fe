@@ -31,15 +31,14 @@ export const createApi = (c: Client) => ({
     // A web session kept in the push_rt cookie has no token to send; push-be reads the cookie instead.
     logout: (refreshToken?: string) => c.post<void>('auth/logout', { body: refreshToken ? { refreshToken } : {} }),
     me: () => unwrap(c.get<DataEnvelope<Me>>('auth/me')),
-    emailSignup: async (body: EmailSignupInput) => {
-      await c.raw('POST', 'auth/email/signup', { body })
-    },
+    // Mails a 6-digit code. The same body again is the resend; inside the cooldown it is 429 RATE_LIMITED (details.retryAfterSec).
+    emailSignup: (body: EmailSignupInput) =>
+      unwrap(c.post<DataEnvelope<PhoneCodeSent>>('auth/email/signup', { body })),
+    // Spends a right code and returns the single-use token emailVerify takes with the password.
+    emailSignupCode: (email: string, code: string) =>
+      unwrap(c.post<DataEnvelope<{ token: string }>>('auth/email/signup/code', { body: { email, code } })),
     emailVerify: (token: string, password: string) =>
       unwrap(c.post<DataEnvelope<Session>>('auth/email/verify', { body: { token, password } })),
-    email: {
-      // 204 whether or not the address exists. 429 RATE_LIMITED is the shared mail bucket.
-      resendVerify: (email: string) => c.post<void>('auth/email/verify/resend', { body: { email } }),
-    },
     emailLogin: (email: string, password: string) =>
       unwrap(c.post<DataEnvelope<Session>>('auth/email/login', { body: { email, password } })),
     requestPasswordReset: async (email: string) => {
