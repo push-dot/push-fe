@@ -40,6 +40,8 @@ export const colors = {
     notifComment: '#0C8093',
     notifDeadline: '#E5484D',
     notifAi: '#7C5CFF',
+    verified: '#0B5FD3',
+    verifiedSoft: '#E5F0FF',
   },
   dark: {
     bg: '#0F1012',
@@ -82,6 +84,8 @@ export const colors = {
     notifComment: '#0C8093',
     notifDeadline: '#E5484D',
     notifAi: '#7C5CFF',
+    verified: '#8FBEFF',
+    verifiedSoft: '#12305C',
   },
 } as const
 
