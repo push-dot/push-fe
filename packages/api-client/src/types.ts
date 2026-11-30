@@ -641,7 +641,7 @@ export type LedgerEntry = {
   balanceAfter: number
   referenceId: string | null
   createdAt: string
-  /** Payment label ({Plan} 월 구독, 크레딧 구매, 크레딧 구매 환불, 요금제 변경 환급); null for credit grants. */
+  /** Payment label ({Plan} 월 구독, 크레딧 구매, 크레딧 구매 환불, 플랜 변경 환급); null for credit grants. */
   description: string | null
   /** USD of a Stripe payment, negative for a refund; null when the row is not a Stripe payment. */
   amountUsd: number | null

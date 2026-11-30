@@ -28,14 +28,11 @@ const APP_FORM: Record<string, string> = {
   에이전트: 'Bot',
 }
 
-const PLAN_PARTICLE: Record<string, string> = { 가: '이', 를: '을', 는: '은', 와: '과', 로: '으로', 나: '이나' }
-
 const appWording = (web: string) =>
   web
     .replace('크롤러, 봇, 스크립트', '크롤러, 매크로, 스크립트')
     .replace('이 약관은 운영자가 제공하는', '이 약관은 운영자 데브씨와이준이 제공하는')
     .replace(/"에이전트"란|에이전트[가를는와로]?/g, (form) => APP_FORM[form])
-    .replace(/요금제([가를는와로나]?)/g, (_, particle: string) => `플랜${PLAN_PARTICLE[particle] ?? particle}`)
 
 describe('legal documents', () => {
   it.each(Object.values(LEGAL_DOCUMENTS))('$key matches the published markdown', async (document) => {
@@ -85,13 +82,16 @@ describe('legal documents', () => {
     for (const key of Object.keys(LEGAL_DOCUMENTS) as LegalDocumentKey[]) expect(text(APP_DOCUMENTS[key])).toBe(appWording(text(LEGAL_DOCUMENTS[key])))
   })
 
-  it('says 플랜 in the app with the particle 플랜 takes, and keeps 요금제 on the web', () => {
-    for (const document of Object.values(APP_DOCUMENTS)) expect(text(document)).not.toContain('요금제')
-    for (const document of Object.values(LEGAL_DOCUMENTS)) expect(text(document)).not.toContain('플랜')
-    const terms = text(APP_DOCUMENTS.termsOfService)
-    for (const form of ['제11조 (유료 서비스와 플랜)', '플랜은 다음과 같습니다', '플랜을 바꿀', '플랜이나 기기', '플랜과 관계없이', 'FREE 플랜으로 바뀝니다', '플랜마다']) expect(terms).toContain(form)
-    expect(terms).not.toMatch(/플랜(가|를|는|와|로|나)/)
-    expect(text(APP_DOCUMENTS.privacyPolicy)).toContain('| 결제 | 플랜, 구독 상태와 기간')
+  it('says 플랜 with the particle 플랜 takes and never 요금제, on both surfaces', () => {
+    for (const documents of SURFACES) {
+      for (const document of Object.values(documents)) {
+        expect(text(document)).not.toContain('요금제')
+        expect(text(document)).not.toMatch(/플랜(가|를|는|와|로|나)/)
+      }
+      const terms = text(documents.termsOfService)
+      for (const form of ['제11조 (유료 서비스와 플랜)', '플랜은 다음과 같습니다', '플랜을 바꿀', '플랜이나 기기', '플랜과 관계없이', 'FREE 플랜으로 바뀝니다', '플랜마다']) expect(terms).toContain(form)
+      expect(text(documents.privacyPolicy)).toContain('| 결제 | 플랜, 구독 상태와 기간')
+    }
   })
 
   it('reads a page the user did not give only after the user allows it or chose 바로 실행, on both surfaces', () => {

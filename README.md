@@ -28,7 +28,7 @@
 
 에이전트(AI 채팅) 화면은 모바일에 있어요. 메시지는 SSE(스트림 v3)로 받고, 진행 중인 응답은 다시 이어 받아요. 대화 목록 사이드바는 탭 위에 쌓이는 스택 화면(`/sidebar`)으로 열려서 탭 바까지 덮어요. 웹의 AI 채팅은 기업 화면(`/employer/chat`)에 있어요.
 
-기업 웹은 사업자 확인, 공고 작성, 지원자, 담당자 초대, 요금제 화면을 가져요. 계정 종류는 `PERSONAL`과 `EMPLOYER`예요.
+기업 웹은 사업자 확인, 공고 작성, 지원자, 담당자 초대, 플랜 화면을 가져요. 계정 종류는 `PERSONAL`과 `EMPLOYER`예요.
 
 모바일 로그인은 Google, Apple(iOS만), GitHub, 휴대폰 번호예요. OAuth는 PKCE이고 콜백은 `push://auth/callback`이에요. `__DEV__` 빌드에서만 `EXPO_PUBLIC_DEV_AUTH_TOKEN`으로 들어갈 수 있어요. 웹 개인 로그인은 Google, Apple, GitHub, 휴대폰 번호예요. 기업 로그인은 Google과 이메일이에요. 이메일 가입·인증·비밀번호 재설정 경로는 `/signup`, `/auth/verify`, `/auth/reset`이에요.
 
@@ -168,7 +168,7 @@ pnpm --filter @push/fo-web build
 | `/employer/postings`, `…/new`, `…/:id/edit` | 공고 관리 |
 | `/employer/postings/:id/applicants`, `…/:applicationId` | 지원자 |
 | `/employer/chat`, `…/new`, `…/:id` | 기업 AI 채팅 |
-| `/employer/members`, `/employer/plans` | 담당자, 요금제 |
+| `/employer/members`, `/employer/plans` | 담당자, 플랜 |
 | `/invites/:token` | 초대 수락 |
 
 WebView에서는 `/postings/:id`와 `/profiles/:id`만 있어요.
