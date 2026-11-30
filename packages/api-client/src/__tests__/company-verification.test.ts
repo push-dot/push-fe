@@ -51,4 +51,11 @@ describe('company verification', () => {
     ])
     expect(JSON.parse(hits[1].body)).toEqual({ email: 'ada@push.co.kr', code: '123456' })
   })
+
+  it('patches the badge switch on me/company-verification', async () => {
+    const { api, hits } = harness()
+    await api.me.setCompanyBadge(false)
+    expect(`${hits[0].method} ${hits[0].url}`).toBe('PATCH http://x/api/v1/me/company-verification')
+    expect(JSON.parse(hits[0].body)).toEqual({ showBadge: false })
+  })
 })
