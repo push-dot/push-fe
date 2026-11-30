@@ -22,7 +22,7 @@ export const createApi = (c: Client) => ({
         query: { ...query, codeChallengeMethod: 'S256' },
       })),
     exchange: (body: { code: string; codeVerifier: string }) => unwrap(c.post<DataEnvelope<AuthResult>>('auth/exchange', { body })),
-    appleNative: (body: { identityToken: string; nonce: string }) =>
+    appleNative: (body: { identityToken: string; nonce: string; fullName?: { givenName?: string; familyName?: string } }) =>
       unwrap(c.post<DataEnvelope<AuthResult>>('auth/apple/native', { body })),
     phoneSend: (phone: string) => unwrap(c.post<DataEnvelope<PhoneCodeSent>>('auth/phone/send', { body: { phone } })),
     phoneVerify: (body: { phone: string; code: string; pendingToken?: string }) =>
