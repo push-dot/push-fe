@@ -115,7 +115,14 @@ export type ProfileFilters = PageParams & {
 }
 
 export type UserRef = { id: string; displayName: string; avatarUrl?: string | null }
-export type SocialAuthor = UserRef & { employer?: boolean; companyName?: string | null }
+export type SocialAuthor = UserRef & {
+  employer?: boolean
+  companyName?: string | null
+  /** The author's 재직 인증 badge, as on profiles; null when hidden or not verified. */
+  verifiedCompany?: { name: string } | null
+  /** The company logo of an employer author; null for personal authors. */
+  logoUrl?: string | null
+}
 
 export type OfferStatus = 'SENT' | 'READ' | 'ACCEPTED' | 'DECLINED'
 export type OfferPosting = Pick<Posting, 'id' | 'company' | 'title' | 'imageUrl'>
@@ -454,6 +461,8 @@ export type CompanyVerification = {
   verifiedAt: string
   expiresAt: string
   expired: boolean
+  /** Whether the 재직 인증 badge shows on the owner's profile, posts and comments. */
+  showBadge: boolean
 }
 export type PhoneVerifyResult = Session & { created: boolean; linked?: boolean; provider?: string }
 

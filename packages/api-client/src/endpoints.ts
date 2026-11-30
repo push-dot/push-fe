@@ -143,6 +143,9 @@ export const createApi = (c: Client) => ({
     verifyCompany: (email: string, code: string) =>
       unwrap(c.post<DataEnvelope<CompanyVerification>>('me/company-verification', { body: { email, code } })),
     removeCompanyVerification: () => c.delete<void>('me/company-verification'),
+    // false hides verifiedCompany on the owner's profile, posts and comments, the owner included.
+    setCompanyBadge: (showBadge: boolean) =>
+      unwrap(c.patch<DataEnvelope<CompanyVerification>>('me/company-verification', { body: { showBadge } })),
     deleteAccount: (body?: { appleAuthorizationCode?: string }) => c.delete<void>('me', body ? { body } : undefined),
     profile: () => unwrap(c.get<DataEnvelope<Profile>>('me/profile')),
     updateProfile: (patch: Partial<Profile> & { avatarKey?: string }) =>
