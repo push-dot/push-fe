@@ -444,12 +444,16 @@ export type TossTopupOrder = { orderId: string; amount: number; orderName: strin
 export type TossTopupConfirmInput = { paymentKey: string; orderId: string; amount: number }
 export type TossTopupConfirmResult = { creditsAdded: number; receiptUrl: string | null }
 
-export type PendingAuth = { pendingToken: string; expiresIn: number }
-export type AuthResult = Session | PendingAuth
 export type PhoneCodeSent = { cooldownSeconds: number; expiresAt: string }
 
 export type BusinessInput = { bNo: string; startDt: string; pNm: string; bNm: string }
 export type Contact = { phone: string | null; email: string | null; loginEmail: string | null }
+/**
+ * 409 PHONE_TAKEN details from POST me/contact/phone. moveDocuments: true always moves the number and its phone login.
+ * canMoveDocuments true: the other account logs in by phone only, so its documents and files are copied too.
+ * canMoveDocuments false: it has another login, so only the number moves and moved is { documents: 0, files: 0 }.
+ */
+export type PhoneTakenDetails = { conflict: 'PHONE'; provider: 'phone'; canMoveDocuments: boolean }
 export type ContactPhoneResult = { phone: string; moved?: { documents: number; files: number } }
 export type ContactEmailSent = { email: string; verified: true } | PhoneCodeSent
 export type ContactMissing = 'PHONE' | 'EMAIL'
@@ -464,7 +468,7 @@ export type CompanyVerification = {
   /** Whether the 재직 인증 badge shows on the owner's profile, posts and comments. */
   showBadge: boolean
 }
-export type PhoneVerifyResult = Session & { created: boolean; linked?: boolean; provider?: string }
+export type PhoneVerifyResult = Session & { created: boolean }
 
 export type Session = {
   accessToken: string
@@ -525,6 +529,8 @@ export type ApplicantSummary = {
   applicationId: string
   applicant: { displayName: string; headline: string | null; jobCategory?: string | null; tenureYears?: number | null; avatarUrl?: string | null }
   stage: ApplicationStage
+  /** Send as expectedRevision when changing the stage. */
+  revision: number
   appliedAt: string
   /** Distinct kinds in fixed order PROFILE, PDF, FILE. */
   documentKinds?: ApplicantDocumentKind[]
@@ -602,6 +608,7 @@ export type ApiErrorReason =
   | 'COMPANY_DELETING'
   | 'EMAIL_MISMATCH'
   | 'ALREADY_MEMBER'
+  | 'POSTING_CLOSED'
 
 export type ApplicantCounts = { total: number; applied: number; screening: number; interview: number; offer: number; rejected: number }
 
