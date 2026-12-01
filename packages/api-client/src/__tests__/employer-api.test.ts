@@ -122,6 +122,12 @@ describe('employer api', () => {
     expect(bodyOf(hits[0]!)).toEqual({ stage: 'SCREENING' })
   })
 
+  it('sends the read revision with an applicant stage change', async () => {
+    const { api, hits } = harness(() => json(200, { data: { id: 'a1', stage: 'INTERVIEW', revision: 4 } }))
+    await api.postings.setApplicantStage('p1', 'a1', 'INTERVIEW', 3)
+    expect(bodyOf(hits[0]!)).toEqual({ stage: 'INTERVIEW', expectedRevision: 3 })
+  })
+
   it('creates an employer conversation with audience EMPLOYER', async () => {
     const { api, hits } = harness(() => json(201, { data: { id: 'c1', title: '새 공고' } }))
     await api.conversations.createEmployer({ title: '새 공고', postingId: 'p1' })
