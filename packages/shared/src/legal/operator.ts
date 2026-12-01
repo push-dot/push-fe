@@ -8,7 +8,7 @@ export const LEGAL_OPERATOR: LegalOperator = {
   tradeName: '데브씨와이준',
   representative: '채영준',
   businessNumber: '488-29-02010',
-  mailOrderNumber: '신고 준비 중',
+  mailOrderNumber: '제2026-서울강서-3512호',
   address: '서울특별시 강서구 초록마을로 9-8 401호',
   phone: '010-5913-6475',
   contactEmail: 'support@push.devcyjoon.tech',
@@ -19,6 +19,19 @@ export const koreanDate = (iso: string) => {
   const [year, month, day] = iso.split('-').map(Number)
   return `${year}년 ${month}월 ${day}일`
 }
+
+export const businessLines = (operator: LegalOperator): readonly string[] =>
+  operator.kind === 'business'
+    ? [
+        `상호 ${operator.tradeName}`,
+        `대표자 ${operator.representative}`,
+        `사업자등록번호 ${operator.businessNumber}`,
+        `통신판매업 신고번호 ${operator.mailOrderNumber}`,
+        `주소 ${operator.address}`,
+        `대표전화 ${operator.phone}`,
+        `이메일 ${operator.contactEmail}`,
+      ]
+    : []
 
 const orBlank = (value: string, label: string) => value.trim() || `[${label}]`
 
