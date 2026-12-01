@@ -5,7 +5,7 @@ import { TERMINAL_STREAM_EVENTS } from './constants'
 import type {
   AccessMode, AccountType, AiOptions, ApprovalResolution, ArchivedDocument, CompanyInvite, UpdateCompanyInput, ChatIntent, GenerateDocumentInput, JobAccepted, QueueJob, UploadedSource, AppNotification, ApplicantCounts, ApplicantDetail, ApplicantSummary, Application, ApplicationStage, BillingStatus,
   CalendarEvent, Comment, CreateCalendarEventInput, GoogleIntegration, Company, CompanyBillingStatus, CompanyMember, TossBillingAuth, TossBillingConfirmInput, TossBillingConfirmResult, TossTopupConfirmInput, TossTopupConfirmResult, TossTopupOrder, CompanyPosting, Consent, Conversation, ConversationAttachment, CreatePostingInput,
-  AuthResult, BlockedUser, BusinessInput, ConversationListItem, DataEnvelope, EmailSignupInput, EmployerPlan, EmployerStage, LedgerEntry, LinkKind, ListEnvelope, Me, Message, ConversationTurn,
+  BlockedUser, BusinessInput, ConversationListItem, DataEnvelope, EmailSignupInput, EmployerPlan, EmployerStage, LedgerEntry, LinkKind, ListEnvelope, Me, Message, ConversationTurn,
   InvitePreview, Offer, MyPostsParams, OfferMessage, PageParams, CompanyVerification, Contact, ContactEmailSent, ContactPhoneResult, PhoneCodeSent, PhoneVerifyResult, Post, PostCategory, PostsListParams, ProfileDraft, Posting, PostingDetail, PostingFilters, Profile, ResumeDocument,
   ProfileChange, ProfileFilters, SearchTrending, Session, Settings, UserMemory, SignupTermsInput, Source, SourceItem, StreamEvent, Tone, UpdatePostingInput, UserLink, VerifyIapInput, VerifyIapResult,
   WebNotification,
@@ -21,11 +21,11 @@ export const createApi = (c: Client) => ({
       unwrap(c.get<DataEnvelope<{ authorizationUrl: string; state: string }>>(`auth/${provider}/start`, {
         query: { ...query, codeChallengeMethod: 'S256' },
       })),
-    exchange: (body: { code: string; codeVerifier: string }) => unwrap(c.post<DataEnvelope<AuthResult>>('auth/exchange', { body })),
+    exchange: (body: { code: string; codeVerifier: string }) => unwrap(c.post<DataEnvelope<Session>>('auth/exchange', { body })),
     appleNative: (body: { identityToken: string; nonce: string; fullName?: { givenName?: string; familyName?: string } }) =>
-      unwrap(c.post<DataEnvelope<AuthResult>>('auth/apple/native', { body })),
+      unwrap(c.post<DataEnvelope<Session>>('auth/apple/native', { body })),
     phoneSend: (phone: string) => unwrap(c.post<DataEnvelope<PhoneCodeSent>>('auth/phone/send', { body: { phone } })),
-    phoneVerify: (body: { phone: string; code: string; pendingToken?: string }) =>
+    phoneVerify: (body: { phone: string; code: string }) =>
       unwrap(c.post<DataEnvelope<PhoneVerifyResult>>('auth/phone/verify', { body })),
     refresh: (refreshToken: string) => unwrap(c.post<DataEnvelope<Session>>('auth/refresh', { body: { refreshToken } })),
     // A web session kept in the push_rt cookie has no token to send; push-be reads the cookie instead.
@@ -80,8 +80,9 @@ export const createApi = (c: Client) => ({
     applicantFile: (postingId: string, applicationId: string, fileId: string) =>
       c.raw('GET', `postings/${postingId}/applicants/${applicationId}/files/${fileId}`),
     applicantCounts: (id: string) => unwrap(c.get<DataEnvelope<ApplicantCounts>>(`postings/${id}/applicant-counts`)),
-    setApplicantStage: (postingId: string, applicationId: string, stage: EmployerStage) =>
-      unwrap(c.patch<DataEnvelope<Application>>(`postings/${postingId}/applicants/${applicationId}`, { body: { stage } })),
+    // A stale expectedRevision answers 409 REVISION_CONFLICT with details.currentRevision.
+    setApplicantStage: (postingId: string, applicationId: string, stage: EmployerStage, expectedRevision?: number) =>
+      unwrap(c.patch<DataEnvelope<Application>>(`postings/${postingId}/applicants/${applicationId}`, { body: { stage, expectedRevision } })),
     fit: (id: string, documentId: string) => unwrap(c.post<DataEnvelope<JobAccepted>>(`postings/${id}/fit`, { body: { documentId } })),
   },
 
@@ -129,7 +130,7 @@ export const createApi = (c: Client) => ({
   me: {
     // The phone and email an employer reaches; POST postings/:id/apply is 403 CONTACT_REQUIRED until both are set.
     contact: () => unwrap(c.get<DataEnvelope<Contact>>('me/contact')),
-    // Send the SMS code with auth.phoneSend. 409 PHONE_TAKEN (details.canMoveDocuments) leaves the code open for moveDocuments.
+    // Send the SMS code with auth.phoneSend. 409 PHONE_TAKEN (PhoneTakenDetails) leaves the code open for moveDocuments.
     verifyContactPhone: (body: { phone: string; code: string; moveDocuments?: boolean }) =>
       unwrap(c.post<DataEnvelope<ContactPhoneResult>>('me/contact/phone', { body })),
     // The verified login email answers verified: true at once; any other gets a mailed 6-digit code.
