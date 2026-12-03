@@ -19,4 +19,8 @@ overrides:
   tinypool@<2.1.2: ^2.1.2
 auditConfig:
   ignoreGhsas:
+    # zod 3.25.76 is flagged only by version range. The advisory is $ZodArray handleArrayResult in
+    # zod v4 core, and `import 'zod'` at 3.25.76 is the v3 code, which has no such function. zod 3 has
+    # no patched release. fo-web (shared/a2ui/schemas.ts) and @a2ui/web_core use it at runtime, so
+    # revisit when @a2ui/web_core accepts zod 4.
     - GHSA-mrhx-c7xc-m3w5
