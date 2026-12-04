@@ -16,4 +16,12 @@ describe('careerLabel', () => {
     expect(cardCareerLabel({ careerMin: 0, careerMax: null })).toBe('신입')
     expect(careerLabel({ careerMin: 7, careerMax: 9 })).toBe('7–9년')
   })
+
+  it('speaks English when asked, and stays Korean by default', () => {
+    expect(careerLabel({ careerMin: 0, careerMax: null }, 'en')).toBe('Entry level')
+    expect(careerLabel({ careerMin: 4, careerMax: 6 }, 'en')).toBe('4–6 yrs')
+    expect(careerLabel({ careerMin: 4, careerMax: null }, 'en')).toBe('4+ yrs')
+    expect(cardCareerLabel({ careerMin: 7, careerMax: 9 }, 'en')).toBe('7+ yrs')
+    expect(cardCareerLabel({ careerMin: 12, careerMax: null }, 'en')).toBe('10+ yrs')
+  })
 })
