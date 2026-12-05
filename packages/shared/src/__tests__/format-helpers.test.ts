@@ -54,4 +54,10 @@ describe('monthDay', () => {
     expect(monthDay(null)).toBeNull()
     expect(monthDay('nope')).toBeNull()
   })
+
+  it('writes the month name in English', () => {
+    expect(monthDay('2026-11-03', 'en')).toBe('Nov 3')
+    expect(monthDay('2026-10-12T09:00:00+09:00', 'en')).toBe('Oct 12')
+    expect(monthDay(null, 'en')).toBeNull()
+  })
 })

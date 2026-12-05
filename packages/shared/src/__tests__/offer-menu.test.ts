@@ -29,6 +29,16 @@ describe('offerMenu', () => {
     expect(vi.mocked(d.toast).mock.calls[0]![0]).toEqual({ kind: 'blocked', message: 'them 님을 차단했어요' })
   })
 
+  it('tells the toast in the locale it is given', async () => {
+    const d = deps({ locale: 'en' })
+    await offerMenu(offer, 'received', d).block()
+    expect(vi.mocked(d.toast).mock.calls[0]![0]).toEqual({ kind: 'blocked', message: 'Blocked them' })
+    const failing = deps({ locale: 'en', report: vi.fn(async () => Promise.reject(new Error('x'))) })
+    await offerMenu(offer, 'received', failing).report()
+    await flush()
+    expect(vi.mocked(failing.toast).mock.calls[0]![0]).toEqual({ kind: 'failed', message: 'Please try again in a moment.' })
+  })
+
   it('blocks the recipient of a sent offer, never yourself', async () => {
     const d = deps()
     await offerMenu(sent, viewerBox(sent, 'me', 'received'), d).block()
