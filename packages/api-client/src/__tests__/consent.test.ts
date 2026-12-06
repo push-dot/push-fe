@@ -13,8 +13,8 @@ const terms = (overrides: Partial<ConsentTerms> = {}): ConsentTerms => ({
   ...overrides,
 })
 
-const SENT_PLUS_30 = '2027-01-05'
-const AT = new Date(`${SENT_PLUS_30}T00:00:00+09:00`)
+const RELEASE_DATE = '2027-01-05'
+const AT = new Date(`${RELEASE_DATE}T00:00:00+09:00`)
 const BEFORE = new Date(AT.getTime() - 1)
 const LATER = new Date('2030-01-01T00:00:00Z')
 
@@ -29,7 +29,7 @@ describe('needsTerms', () => {
     expect(needsTerms({ terms: terms() })).toBe(false)
   })
 
-  it('keeps 1.0 valid while the 1.1 documents ship before the notice goes out', () => {
+  it('keeps 1.0 valid while the 1.1 documents ship before the release day', () => {
     expect(LEGAL_PREVIOUS_VERSION).toBe('1.0')
     expect(LEGAL_VERSION).toBe('1.1')
     expect(LEGAL_EFFECTIVE_DATE).toBeNull()
@@ -39,29 +39,29 @@ describe('needsTerms', () => {
     expect(needsTerms({ terms: terms({ version: '1.1' }) }, LATER)).toBe(false)
   })
 
-  it('keeps the previous version valid until the effective date at midnight Korea time, then asks for the new one', () => {
-    expect(versionInForce(BEFORE, SENT_PLUS_30)).toBe('1.0')
-    expect(versionInForce(AT, SENT_PLUS_30)).toBe('1.1')
-    expect(needsTerms({ terms: terms({ version: '1.0' }) }, BEFORE, SENT_PLUS_30)).toBe(false)
-    expect(needsTerms({ terms: terms({ version: '1.0' }) }, AT, SENT_PLUS_30)).toBe(true)
-    expect(needsTerms({ terms: terms({ version: '1.1' }) }, BEFORE, SENT_PLUS_30)).toBe(false)
-    expect(needsTerms({ terms: terms({ version: '1.1' }) }, AT, SENT_PLUS_30)).toBe(false)
+  it('keeps the previous version valid until the release day at midnight Korea time, then asks for the new one', () => {
+    expect(versionInForce(BEFORE, RELEASE_DATE)).toBe('1.0')
+    expect(versionInForce(AT, RELEASE_DATE)).toBe('1.1')
+    expect(needsTerms({ terms: terms({ version: '1.0' }) }, BEFORE, RELEASE_DATE)).toBe(false)
+    expect(needsTerms({ terms: terms({ version: '1.0' }) }, AT, RELEASE_DATE)).toBe(true)
+    expect(needsTerms({ terms: terms({ version: '1.1' }) }, BEFORE, RELEASE_DATE)).toBe(false)
+    expect(needsTerms({ terms: terms({ version: '1.1' }) }, AT, RELEASE_DATE)).toBe(false)
   })
 
   it('never sends a newer agreement back, so builds on different versions do not bounce each other', () => {
     for (const now of [BEFORE, AT]) {
-      expect(needsTerms({ terms: terms({ version: '1.2' }) }, now, SENT_PLUS_30)).toBe(false)
-      expect(needsTerms({ terms: terms({ version: '2.0' }) }, now, SENT_PLUS_30)).toBe(false)
-      expect(needsTerms({ terms: terms({ version: '1.10' }) }, now, SENT_PLUS_30)).toBe(false)
+      expect(needsTerms({ terms: terms({ version: '1.2' }) }, now, RELEASE_DATE)).toBe(false)
+      expect(needsTerms({ terms: terms({ version: '2.0' }) }, now, RELEASE_DATE)).toBe(false)
+      expect(needsTerms({ terms: terms({ version: '1.10' }) }, now, RELEASE_DATE)).toBe(false)
     }
   })
 
   it('asks again for a stored version that is missing or not a dotted number', () => {
     for (const now of [BEFORE, AT]) {
-      expect(needsTerms({ terms: terms({ version: '2026-10-29' }) }, now, SENT_PLUS_30)).toBe(true)
-      expect(needsTerms({ terms: terms({ version: null }) }, now, SENT_PLUS_30)).toBe(true)
-      expect(needsTerms({ terms: terms({ version: '' }) }, now, SENT_PLUS_30)).toBe(true)
-      expect(needsTerms({ terms: terms({ version: '0.9' }) }, now, SENT_PLUS_30)).toBe(true)
+      expect(needsTerms({ terms: terms({ version: '2026-10-29' }) }, now, RELEASE_DATE)).toBe(true)
+      expect(needsTerms({ terms: terms({ version: null }) }, now, RELEASE_DATE)).toBe(true)
+      expect(needsTerms({ terms: terms({ version: '' }) }, now, RELEASE_DATE)).toBe(true)
+      expect(needsTerms({ terms: terms({ version: '0.9' }) }, now, RELEASE_DATE)).toBe(true)
     }
   })
 })

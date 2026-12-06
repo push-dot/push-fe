@@ -17,7 +17,7 @@ export const isAtLeast = (version: string | null | undefined, floor: string) => 
   return true
 }
 
-// The new text takes effect at midnight Korea time on its date. With no date yet (the notice has not gone out), the previous version stays in force.
+// The new text takes effect at midnight Korea time on its date. With no date yet (1.1 has not shipped), the previous version stays in force.
 export const versionInForce = (now: Date = new Date(), effectiveDate: string | null = LEGAL_EFFECTIVE_DATE) =>
   effectiveDate && now >= new Date(`${effectiveDate}T00:00:00+09:00`) ? LEGAL_VERSION : LEGAL_PREVIOUS_VERSION
 

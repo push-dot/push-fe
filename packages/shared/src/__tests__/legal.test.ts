@@ -120,20 +120,24 @@ describe('legal documents', () => {
     }
   })
 
-  it('leaves the 1.1 date to the notice and keeps the change history, on both surfaces', () => {
+  it('starts 1.1 on the day it ships and keeps the change history, on both surfaces', () => {
     expect(LEGAL_VERSION).toBe('1.1')
     expect(LEGAL_EFFECTIVE_DATE).toBeNull()
+    expect(effectiveDateText(null)).toBe('공개한 날')
     for (const documents of SURFACES) {
-      for (const document of Object.values(documents)) expect(legalMarkdown(document)).toContain('시행일 고지한 날부터 30일이 지난 날 · 버전 1.1')
+      for (const document of Object.values(documents)) {
+        expect(legalMarkdown(document)).toContain('시행일 공개한 날 · 버전 1.1')
+        expect(legalMarkdown(document)).not.toContain('고지한 날부터 30일이 지난 날')
+      }
       for (const key of ['privacyPolicy', 'termsOfService'] as const) {
         expect(text(documents[key])).toContain('| 1.0 | 2026년 11월 9일 | 처음 시행 |')
-        expect(text(documents[key])).toMatch(/\| 1\.1 \| 고지한 날부터 30일이 지난 날 \| [^|]*Push Bot/)
+        expect(text(documents[key])).toMatch(/\| 1\.1 \| 공개한 날 \| [^|]*Push Bot/)
       }
-      expect(text(documents.termsOfService)).toContain('이 약관은 고지한 날부터 30일이 지난 날부터 시행합니다.')
+      expect(text(documents.termsOfService)).toContain('이 약관은 공개한 날부터 시행합니다.')
     }
   })
 
-  it('dates a document from the notice once LEGAL_EFFECTIVE_DATE is set', () => {
+  it('dates a document from the release day once LEGAL_EFFECTIVE_DATE is set', () => {
     expect(effectiveDateText('2027-01-05')).toBe('2027년 1월 5일')
     expect(legalEffectiveLabel({ ...LEGAL_DOCUMENTS.termsOfService, effectiveDate: '2027-01-05' })).toBe('시행일 2027년 1월 5일 · 버전 1.1')
   })
