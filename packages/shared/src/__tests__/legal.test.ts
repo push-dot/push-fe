@@ -113,10 +113,20 @@ describe('legal documents', () => {
       expect(policy).not.toContain('솔라피')
       expect(policy).toContain('| 네이버클라우드 주식회사 | 휴대폰 인증번호 문자 발송 |')
       expect(policy).toMatch(/\| 말레이시아 \| [^|]*휴대폰 번호와 인증 문자 내용\(인증번호\) \|/)
-      for (const row of ['기억 |', '예약 |', '| Push Bot 입장 |', '| Push Bot 입장과 초대 기록 |']) expect(policy).toContain(row)
+      for (const row of ['기억 |', '| Push Bot 입장 |', '| Push Bot 입장과 초대 기록 |']) expect(policy).toContain(row)
       const terms = text(documents.termsOfService)
       expect(terms).not.toContain('휴대폰 번호로만 로그인')
       for (const rule of ['Push Bot 앱(iOS)', '처음 200명까지', '초대 링크를 2개까지', '초대 링크로 들어온 이용자도 2개까지', '대기명단에는 휴대폰 번호를 인증한 이용자만', '이미 Push에 가입한 이용자도', 'Push Bot에서도 Push 앱과 같은 방법으로 가입하고 로그인합니다', '로그인 방법(Google, Apple, GitHub 계정, 휴대폰 번호)과 관계없이 이 조건을 따릅니다', '유료 플랜을 구독 중인 이용자는 선착순이나 초대와 관계없이 바로 들어올 수 있으며, 구독이 끝나도 이미 들어온 계정은 Push Bot을 계속 쓸 수 있습니다', '운영자는 정한 시점에 제6항부터 제8항까지의 선착순, 초대, 대기명단 제한을 풀 수 있습니다', 'Push와 Push Bot에서 함께 탈퇴됩니다']) expect(terms).toContain(rule)
+    }
+  })
+
+  it('never mentions the removed bot schedule, on both surfaces', () => {
+    for (const documents of SURFACES) {
+      for (const document of Object.values(documents)) expect(text(document)).not.toContain('예약')
+      const policy = text(documents.privacyPolicy)
+      expect(policy).toMatch(/\| (에이전트|Bot) 기억 \| 이용자가 지울 때까지\. 탈퇴하면 30일 뒤 지움 \| 이용자의 선택 \|/)
+      expect(policy).toContain('기억한 내용을 반영한 답변, 동의한 경우 지난 대화를 찾아 답변 품질을 높이는 데 반영')
+      expect(text(documents.privacyConsent)).toMatch(/\| 기능을 쓸 때 \| 허브 프로필, 서류, (에이전트|Bot) 대화와 기억, Push Bot 입장과 초대 기록/)
     }
   })
 
