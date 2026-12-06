@@ -116,7 +116,20 @@ describe('legal documents', () => {
       for (const row of ['기억 |', '| Push Bot 입장 |', '| Push Bot 입장과 초대 기록 |']) expect(policy).toContain(row)
       const terms = text(documents.termsOfService)
       expect(terms).not.toContain('휴대폰 번호로만 로그인')
-      for (const rule of ['Push Bot 앱(iOS)', '처음 200명까지', '초대 링크를 2개까지', '초대 링크로 들어온 이용자도 2개까지', '대기명단에는 휴대폰 번호를 인증한 이용자만', '이미 Push에 가입한 이용자도', 'Push Bot에서도 Push 앱과 같은 방법으로 가입하고 로그인합니다', '로그인 방법(Google, Apple, GitHub 계정, 휴대폰 번호)과 관계없이 이 조건을 따릅니다', '유료 플랜을 구독 중인 이용자는 선착순이나 초대와 관계없이 바로 들어올 수 있으며, 구독이 끝나도 이미 들어온 계정은 Push Bot을 계속 쓸 수 있습니다', '운영자는 정한 시점에 제6항부터 제8항까지의 선착순, 초대, 대기명단 제한을 풀 수 있습니다', 'Push와 Push Bot에서 함께 탈퇴됩니다']) expect(terms).toContain(rule)
+      for (const rule of ['Push Bot 앱(iOS)', '처음 200명까지', '초대 링크 하나로 2명까지', '자기 초대 링크 하나로 2명까지', '대기명단에는 휴대폰 번호를 인증한 이용자만', '이미 Push에 가입한 이용자도', 'Push Bot에서도 Push 앱과 같은 방법으로 가입하고 로그인합니다', '로그인 방법(Google, Apple, GitHub 계정, 휴대폰 번호)과 관계없이 이 조건을 따릅니다', '유료 플랜을 구독 중인 이용자는 선착순이나 초대와 관계없이 바로 들어올 수 있으며, 구독이 끝나도 이미 들어온 계정은 Push Bot을 계속 쓸 수 있습니다', '운영자는 정한 시점에 제6항부터 제8항까지의 선착순, 초대, 대기명단 제한을 풀 수 있습니다', 'Push와 Push Bot에서 함께 탈퇴됩니다']) expect(terms).toContain(rule)
+    }
+  })
+
+  it('counts invites by people, not links, on both surfaces', () => {
+    for (const documents of SURFACES) {
+      const terms = text(documents.termsOfService)
+      const policy = text(documents.privacyPolicy)
+      expect(terms).toContain('Push Bot에 들어온 이용자는 초대 링크 하나로 2명까지 들어올 수 있습니다. 초대받은 이용자도 자기 초대 링크 하나로 2명까지 들어올 수 있습니다.')
+      for (const old of ['초대 링크를 2개', '링크로 들어온 이용자도 2개까지', '한 번만 쓸 수 있는 초대']) {
+        expect(terms).not.toContain(old)
+      }
+      expect(policy).toContain('이용자가 만든 초대 링크 하나와 만든 시각, 그 링크의 사용 횟수(최대 2회)')
+      expect(policy).not.toContain('남은 초대 수')
     }
   })
 
