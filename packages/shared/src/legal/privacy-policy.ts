@@ -1,5 +1,5 @@
 import { ol, p, table, ul } from './blocks'
-import { LEGAL_EFFECTIVE_DATE, LEGAL_VERSION, koreanDate, privacyOfficerBlocks } from './operator'
+import { LEGAL_EFFECTIVE_DATE, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, koreanDate, privacyOfficerBlocks } from './operator'
 import type { LegalDocument, LegalOperator } from './types'
 
 export const REFERENCE_STORED =
@@ -265,7 +265,7 @@ export const privacyPolicy = (operator: LegalOperator): LegalDocument => ({
       heading: '15. 처리방침의 변경',
       blocks: [
         p('운영자는 이 처리방침을 바꾸면 시행 7일 전부터 서비스 공지로 알립니다. 수집 항목이 늘거나 제3자 제공이 생기는 등 이용자의 권리에 중요한 변경은 시행 30일 전부터 알리고, 필요하면 동의를 다시 받습니다.'),
-        table(['버전', '시행일', '내용'], ['1.0', koreanDate('2026-11-09'), '처음 시행'], [LEGAL_VERSION, koreanDate(LEGAL_EFFECTIVE_DATE), 'Push Bot 앱(iOS)과 그 입장 조건(선착순, 초대, 대기명단), {agent} 기억과 예약, 인증 문자 수탁자(네이버클라우드)와 문자 중계 서버를 넣고, Stripe를 지난 결제 기록 보관용으로 적음']),
+        table(['버전', '시행일', '내용'], [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), '처음 시행'], [LEGAL_VERSION, koreanDate(LEGAL_EFFECTIVE_DATE), 'Push Bot 앱(iOS)과 그 입장 조건(선착순, 초대, 대기명단), {agent} 기억과 예약, 인증 문자 수탁자(네이버클라우드)와 문자 중계 서버를 넣고, Stripe를 지난 결제 기록 보관용으로 적음']),
       ],
     },
   ],

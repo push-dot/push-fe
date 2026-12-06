@@ -1,5 +1,5 @@
 import { ol, p, table, ul } from './blocks'
-import { LEGAL_EFFECTIVE_DATE, LEGAL_VERSION, koreanDate, operatorBlocks } from './operator'
+import { LEGAL_EFFECTIVE_DATE, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, koreanDate, operatorBlocks } from './operator'
 import { REFERENCE_STORED, REFERENCE_USE } from './privacy-policy'
 import type { LegalDocument, LegalOperator } from './types'
 
@@ -346,7 +346,7 @@ export const termsOfService = (operator: LegalOperator): LegalDocument => ({
       heading: '부칙',
       blocks: [
         p(`이 약관은 ${koreanDate(LEGAL_EFFECTIVE_DATE)}부터 시행합니다.`),
-        table(['버전', '시행일', '내용'], ['1.0', koreanDate('2026-11-09'), '처음 시행'], [LEGAL_VERSION, koreanDate(LEGAL_EFFECTIVE_DATE), 'Push Bot 앱(iOS)을 서비스에 넣고, Push Bot 입장 조건(선착순 200명, 1인 2명 초대, 대기명단)과 Push·Push Bot 함께 탈퇴를 넣음']),
+        table(['버전', '시행일', '내용'], [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), '처음 시행'], [LEGAL_VERSION, koreanDate(LEGAL_EFFECTIVE_DATE), 'Push Bot 앱(iOS)을 서비스에 넣고, Push Bot 입장 조건(선착순 200명, 1인 2명 초대, 대기명단)과 Push·Push Bot 함께 탈퇴를 넣음']),
       ],
     },
   ],
