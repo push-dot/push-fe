@@ -115,7 +115,8 @@ describe('legal documents', () => {
       expect(policy).toMatch(/\| 말레이시아 \| [^|]*휴대폰 번호와 인증 문자 내용\(인증번호\) \|/)
       for (const row of ['기억 |', '예약 |', '| Push Bot 입장 |', '| Push Bot 입장과 초대 기록 |']) expect(policy).toContain(row)
       const terms = text(documents.termsOfService)
-      for (const rule of ['Push Bot 앱(iOS)', '처음 200명까지', '초대 링크를 2개까지', '초대 링크로 들어온 이용자도 2개까지', '대기명단에는 휴대폰 번호를 인증한 이용자만', '이미 Push에 가입한 이용자도', 'Push와 Push Bot에서 함께 탈퇴됩니다']) expect(terms).toContain(rule)
+      expect(terms).not.toContain('휴대폰 번호로만 로그인')
+      for (const rule of ['Push Bot 앱(iOS)', '처음 200명까지', '초대 링크를 2개까지', '초대 링크로 들어온 이용자도 2개까지', '대기명단에는 휴대폰 번호를 인증한 이용자만', '이미 Push에 가입한 이용자도', 'Push Bot에서도 Push 앱과 같은 방법으로 가입하고 로그인합니다', '로그인 방법(Google, Apple, GitHub 계정, 휴대폰 번호)과 플랜에 관계없이', 'Push와 Push Bot에서 함께 탈퇴됩니다']) expect(terms).toContain(rule)
     }
   })
 
