@@ -146,6 +146,23 @@ describe('legal documents', () => {
     }
   })
 
+  it('makes conversation memory an optional consent kept 365 days, on both surfaces', () => {
+    for (const documents of SURFACES) {
+      const policy = text(documents.privacyPolicy)
+      expect(policy).toMatch(/\| (에이전트|Bot) 대화 기억 \| [^|]*검색용 수치 표현[^|]*\| 선택 \|/)
+      expect(policy).toContain('동의한 경우 지난 대화를 찾아 답변에 반영')
+      expect(policy).toMatch(/\| (에이전트|Bot) 대화 기억 \| 저장한 날부터 365일[^|]*\| 동의 \|/)
+      expect(policy).toContain('AI 모델 학습에 쓰지 않습니다')
+      expect(policy).toContain('외부 AI 모델 제공사에 보내지 않습니다')
+      expect(policy).toContain('설정 › Bot › 대화 기억에서 끄면 저장된 대화 기억을 모두 지우고')
+      const consent = text(documents.privacyConsent)
+      expect(consent).toContain('대화 기억은 선택 항목이며, 동의하지 않아도')
+      expect(consent).toContain('대화 기억은 선택이므로 동의하지 않아도')
+      expect(consent).toContain('저장한 날부터 365일이 지나면 지웁니다')
+      expect(consent).toMatch(/\| 선택 \| (에이전트|Bot) 대화 기억\([^)]*검색용 수치 표현\)/)
+    }
+  })
+
   it('calls the operator 운영자 and never 회사', () => {
     for (const document of Object.values(LEGAL_DOCUMENTS)) expect(text(document)).not.toMatch(/"회사"|회사(는|가|의) /)
   })
