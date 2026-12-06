@@ -24,23 +24,11 @@ export type A2uiMessage = A2uiCreateSurface | A2uiUpdateComponents | A2uiUpdateD
  */
 export type A2uiFrame = { type: 'a2ui'; kind: A2uiKind; surfaceId: string; messages: A2uiMessage[] }
 
-/** Actions the app handles itself. They never reach the server. */
-export type A2uiLocalActionName = 'open_review' | 'share' | 'result_action' | 'open_plan' | 'change' | 'open_posting'
 /** The only ids a `result_action` may run. */
 export type A2uiResultActionId = 'apply' | 'convert' | 'view' | 'retry_save'
 
 /** The context of `answer`: the body of POST .../approvals/{surfaceId}. */
 export type A2uiAnswerContext = { optionId: string; optionIds?: string[] }
-
-/** What a renderer dispatches. `answer` goes to the approvals route; every other name is local. */
-export type A2uiAction = { surfaceId: string; sourceComponentId: string; timestamp: string } & (
-  | { name: 'answer'; context: A2uiAnswerContext }
-  | { name: 'open_review' | 'share'; context: { documentId: string } }
-  | { name: 'result_action'; context: { id: string; method?: string; path?: string } }
-  | { name: 'open_plan'; context: Record<string, never> }
-  | { name: 'change'; context: { optionId: string } }
-  | { name: 'open_posting'; context: { postingId: string } }
-)
 
 /**
  * The approvals body for a PushChoice answer, built the way its `answer` prop says.

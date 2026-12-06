@@ -191,7 +191,6 @@ export type AppNotification = {
 /** The operator notice to show as a banner until its effective day (GET /me/notice). */
 export type CurrentNotice = { key: string; title: string; body: string; url: string; effectiveOn: string }
 
-export type WebNotificationType = NotificationType
 export type WebNotification = AppNotification
 
 /** One fact the bots keep about the user across bots and threads (GET /me/memories). */
@@ -231,21 +230,6 @@ export type ResumeDocument = {
 /** GET /documents?archived=1. archivedAt is updatedAt; purgeAt is 30 days later. */
 export type ArchivedDocument = ResumeDocument & { archivedAt: string; purgeAt: string }
 
-export type DocumentExport = {
-  id: string
-  documentId: string
-  versionId: string
-  format: 'PDF' | 'DOCX'
-  status: 'READY_TO_RENDER' | 'SUCCEEDED' | 'FAILED'
-}
-
-export type DocumentExportResult = {
-  sha256: string
-  byteLength: number
-  pageCount?: number | null
-  status: 'SUCCEEDED' | 'FAILED'
-  errorCode?: string | null
-}
 export type Source = { id: string; fileName: string; mimeType: string; size: number; sha256: string; status: string; createdAt?: string; kind?: string }
 export type UploadedSource = Source & { jobId?: string }
 export type SourceItem = Pick<Source, 'id' | 'fileName' | 'mimeType' | 'size'> & {

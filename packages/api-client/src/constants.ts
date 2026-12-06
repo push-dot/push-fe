@@ -4,8 +4,6 @@ export const REJECTED_BADGE = '불합격'
 
 export const REJECTED_BADGE_STAGES = ['REJECTED', 'WITHDRAWN'] as const satisfies readonly ApplicationStage[]
 
-export const HUB_CATEGORY_COUNT = 6
-
 export const MULTI_VALUE_QUERY_SEPARATOR = ','
 
 export const RETRY_LIMIT = 1
