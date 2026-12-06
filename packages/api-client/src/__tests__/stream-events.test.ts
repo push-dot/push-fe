@@ -109,6 +109,14 @@ describe('harness endpoints', () => {
     expect(hits[0]).toMatchObject({ method: 'PATCH', url: 'http://x/api/v1/me/settings', body: '{"aiAccessMode":"ALWAYS_ASK"}' })
   })
 
+  it('reads the banner notice, or null when none waits', async () => {
+    const notice = { key: 'terms-1.1', title: '약관이 바뀌어요', body: '', url: 'https://push.example/terms', effectiveOn: '2027-01-05' }
+    const { api, hits } = harness(() => json(200, { data: notice }))
+    await expect(api.me.notice()).resolves.toEqual(notice)
+    expect(hits[0]).toMatchObject({ method: 'GET', url: 'http://x/api/v1/me/notice' })
+    await expect(harness().api.me.notice()).resolves.toBeNull()
+  })
+
   it('lists, corrects and forgets what the bots remember', async () => {
     const memory = { id: 'm1', text: '원격 근무를 원해요', createdAt: '2026-11-20T01:00:00Z', updatedAt: '2026-11-20T01:00:00Z' }
     const { api, hits } = harness((request) => (request.method === 'DELETE' ? new Response(null, { status: 204 }) : json(200, { data: request.method === 'GET' ? [memory] : memory })))
