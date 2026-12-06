@@ -1,7 +1,7 @@
 import type { LegalBlock, LegalOperator } from './types'
 
-export const LEGAL_VERSION = '1.0'
-export const LEGAL_EFFECTIVE_DATE = '2026-11-09'
+export const LEGAL_VERSION = '1.1'
+export const LEGAL_EFFECTIVE_DATE = '2027-01-05'
 
 export const LEGAL_OPERATOR: LegalOperator = {
   kind: 'business',
