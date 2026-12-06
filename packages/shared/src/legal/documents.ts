@@ -1,5 +1,5 @@
 import { marketingConsent, privacyConsent } from './consents'
-import { LEGAL_OPERATOR, koreanDate } from './operator'
+import { LEGAL_OPERATOR, effectiveDateText } from './operator'
 import { privacyPolicy } from './privacy-policy'
 import { renderLegal } from './surface'
 import { termsOfService } from './terms-of-service'
@@ -14,7 +14,7 @@ export const legalDocuments = (operator: LegalOperator, surface: LegalSurface = 
 
 export const LEGAL_DOCUMENTS = legalDocuments(LEGAL_OPERATOR)
 
-export const legalEffectiveLabel = (document: LegalDocument) => `시행일 ${koreanDate(document.effectiveDate)} · 버전 ${document.version}`
+export const legalEffectiveLabel = (document: LegalDocument) => `시행일 ${effectiveDateText(document.effectiveDate)} · 버전 ${document.version}`
 
 const cell = (text: string) => text.replaceAll('|', '\\|')
 

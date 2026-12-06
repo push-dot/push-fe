@@ -1,5 +1,5 @@
 import { ol, p, table, ul } from './blocks'
-import { LEGAL_EFFECTIVE_DATE, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, koreanDate, operatorBlocks } from './operator'
+import { LEGAL_EFFECTIVE_DATE, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, effectiveDateText, koreanDate, operatorBlocks } from './operator'
 import { REFERENCE_STORED, REFERENCE_USE } from './privacy-policy'
 import type { LegalDocument, LegalOperator } from './types'
 
@@ -92,7 +92,7 @@ export const termsOfService = (operator: LegalOperator): LegalDocument => ({
           '허브: 허브 프로필을 만들고, 다른 이용자의 허브 프로필을 찾고, 팔로우하고, 제안을 주고받는 기능',
           '소셜: 글과 댓글을 쓰고 읽는 기능',
           '{agent}: 제9조의 AI 기능',
-          'Push Bot: {agent}{을/를} iOS 앱에서 따로 쓰는 기능(이 조 제6항부터 제9항까지의 입장 조건을 따름)',
+          'Push Bot: {agent}{을/를} iOS 앱에서 따로 쓰는 기능(이 조 제6항부터 제10항까지의 입장 조건을 따름)',
           '마이: 서류, 지원 기록, 일정, 설정을 관리하는 기능',
           '기업 서비스: 공고 등록, 지원자 관리, 제안, 기업용 AI 기능(웹사이트에서만 제공)',
         ),
@@ -105,7 +105,8 @@ export const termsOfService = (operator: LegalOperator): LegalDocument => ({
           'Push Bot에는 휴대폰 번호를 인증하고 입장을 신청한 순서대로 처음 200명까지 들어올 수 있습니다. 그 뒤에는 이미 들어온 이용자의 초대 링크로만 들어올 수 있습니다. 운영자는 운영과 앱 심사에 필요한 계정을 이 순서와 관계없이 들어오게 할 수 있습니다.',
           'Push Bot에 들어온 이용자는 한 번만 쓸 수 있는 초대 링크를 2개까지 만들 수 있습니다. 초대 링크로 들어온 이용자도 2개까지 만들 수 있습니다.',
           '자리가 다 찼고 초대 링크도 없으면 대기명단에 올라갑니다. 대기명단에는 휴대폰 번호를 인증한 이용자만 올라갈 수 있습니다. 대기명단에 올라가도 입장이 보장되지 않으며, 초대 링크를 받으면 바로 들어올 수 있습니다.',
-          '이미 Push에 가입한 이용자도 Push Bot에 들어오려면 제6항부터 제8항까지의 조건을 따라야 합니다. Push Bot 입장은 로그인 방법(Google, Apple, GitHub 계정, 휴대폰 번호)과 플랜에 관계없이 이 조건으로만 정해집니다.',
+          '이미 Push에 가입한 이용자도 Push Bot에 들어오려면 제6항부터 제8항까지의 조건을 따라야 합니다. Push Bot 입장은 로그인 방법(Google, Apple, GitHub 계정, 휴대폰 번호)과 관계없이 이 조건을 따릅니다. 다만 유료 플랜을 구독 중인 이용자는 선착순이나 초대와 관계없이 바로 들어올 수 있으며, 구독이 끝나도 이미 들어온 계정은 Push Bot을 계속 쓸 수 있습니다.',
+          '운영자는 정한 시점에 제6항부터 제8항까지의 선착순, 초대, 대기명단 제한을 풀 수 있습니다.',
         ),
       ],
     },
@@ -345,8 +346,8 @@ export const termsOfService = (operator: LegalOperator): LegalDocument => ({
     {
       heading: '부칙',
       blocks: [
-        p(`이 약관은 ${koreanDate(LEGAL_EFFECTIVE_DATE)}부터 시행합니다.`),
-        table(['버전', '시행일', '내용'], [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), '처음 시행'], [LEGAL_VERSION, koreanDate(LEGAL_EFFECTIVE_DATE), 'Push Bot 앱(iOS)을 서비스에 넣고, Push Bot 입장 조건(선착순 200명, 1인 2명 초대, 대기명단)과 Push·Push Bot 함께 탈퇴를 넣음']),
+        p(`이 약관은 ${effectiveDateText(LEGAL_EFFECTIVE_DATE)}부터 시행합니다.`),
+        table(['버전', '시행일', '내용'], [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), '처음 시행'], [LEGAL_VERSION, effectiveDateText(LEGAL_EFFECTIVE_DATE), 'Push Bot 앱(iOS)을 서비스에 넣고, Push Bot 입장 조건(선착순 200명, 1인 2명 초대, 대기명단, 유료 구독자 바로 입장)과 Push·Push Bot 함께 탈퇴를 넣음']),
       ],
     },
   ],

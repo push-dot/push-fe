@@ -1,7 +1,8 @@
 import type { LegalBlock, LegalOperator } from './types'
 
 export const LEGAL_VERSION = '1.1'
-export const LEGAL_EFFECTIVE_DATE = '2027-01-05'
+// null until the notice of 1.1 goes out; then the send date plus 30 days, as 'YYYY-MM-DD'. The only line to change.
+export const LEGAL_EFFECTIVE_DATE: string | null = null
 // The version in force until LEGAL_EFFECTIVE_DATE, and the date it took effect.
 export const LEGAL_PREVIOUS_VERSION = '1.0'
 export const LEGAL_PREVIOUS_EFFECTIVE_DATE = '2026-11-09'
@@ -22,6 +23,8 @@ export const koreanDate = (iso: string) => {
   const [year, month, day] = iso.split('-').map(Number)
   return `${year}년 ${month}월 ${day}일`
 }
+
+export const effectiveDateText = (iso: string | null) => (iso ? koreanDate(iso) : '고지한 날부터 30일이 지난 날')
 
 export const businessLines = (operator: LegalOperator): readonly string[] =>
   operator.kind === 'business'

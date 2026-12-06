@@ -1,5 +1,5 @@
 import { ol, p, table, ul } from './blocks'
-import { LEGAL_EFFECTIVE_DATE, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, koreanDate, privacyOfficerBlocks } from './operator'
+import { LEGAL_EFFECTIVE_DATE, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, effectiveDateText, koreanDate, privacyOfficerBlocks } from './operator'
 import type { LegalDocument, LegalOperator } from './types'
 
 export const REFERENCE_STORED =
@@ -31,7 +31,7 @@ export const privacyPolicy = (operator: LegalOperator): LegalDocument => ({
           ['{agent} 기억', '{agent}{이/가} 대화에서 기억해 두는 이용자의 선호, 결정, 제약(한 항목에 300자 이내)과 저장하거나 고친 시각', '{agent}{을/를} 쓸 때 필수'],
           ['{agent} 예약', '이용자가 예약한 요청 내용(500자 이내), 반복 주기(매일, 평일, 매주)와 시각, 켜짐 여부, 마지막으로 실행한 시각과 결과', '선택'],
           ['참고 데이터', '4항의 가공한 참고 데이터', '{agent}{을/를} 쓸 때 필수'],
-          ['Push Bot 입장', '입장 상태(대기, 입장), 입장 경로(선착순, 초대, 운영자 지정), 선착순 순번, 남은 초대 수, 입장을 신청한 시각과 들어온 시각, 이용자가 만든 초대 링크와 만든 시각, 그 링크로 들어온 이용자와 들어온 시각', 'Push Bot을 쓸 때 필수'],
+          ['Push Bot 입장', '입장 상태(대기, 입장), 입장 경로(선착순, 초대, 유료 구독, 운영자 지정), 선착순 순번, 남은 초대 수, 입장을 신청한 시각과 들어온 시각, 이용자가 만든 초대 링크와 만든 시각, 그 링크로 들어온 이용자와 들어온 시각', 'Push Bot을 쓸 때 필수'],
           ['활동', '글, 댓글, 이미지(최대 10MB), 팔로우, 북마크, 본 공고와 본 날짜, 제안과 메시지, 보관, 차단, 신고 기록', '선택'],
           ['지원', '지원한 공고, 지원할 때 고른 서류와 파일의 사본, 지원 단계, 면접 일정과 메모, 회고, 지원한 기업의 AI가 만든 서류 검토 의견과 면접 질문(그 기업 이용자가 봅니다)', '선택'],
           ['일정', '일정 제목, 메모, 장소, 면접 일정. Google 캘린더를 연결하면 Google 계정의 접근 권한 토큰(암호화해 저장)과 캘린더 일정', '선택'],
@@ -265,7 +265,7 @@ export const privacyPolicy = (operator: LegalOperator): LegalDocument => ({
       heading: '15. 처리방침의 변경',
       blocks: [
         p('운영자는 이 처리방침을 바꾸면 시행 7일 전부터 서비스 공지로 알립니다. 수집 항목이 늘거나 제3자 제공이 생기는 등 이용자의 권리에 중요한 변경은 시행 30일 전부터 알리고, 필요하면 동의를 다시 받습니다.'),
-        table(['버전', '시행일', '내용'], [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), '처음 시행'], [LEGAL_VERSION, koreanDate(LEGAL_EFFECTIVE_DATE), 'Push Bot 앱(iOS)과 그 입장 조건(선착순, 초대, 대기명단), {agent} 기억과 예약, 인증 문자 수탁자(네이버클라우드)와 문자 중계 서버를 넣고, Stripe를 지난 결제 기록 보관용으로 적음']),
+        table(['버전', '시행일', '내용'], [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), '처음 시행'], [LEGAL_VERSION, effectiveDateText(LEGAL_EFFECTIVE_DATE), 'Push Bot 앱(iOS)과 그 입장 조건(선착순, 초대, 대기명단), {agent} 기억과 예약, 인증 문자 수탁자(네이버클라우드)와 문자 중계 서버를 넣고, Stripe를 지난 결제 기록 보관용으로 적음']),
       ],
     },
   ],

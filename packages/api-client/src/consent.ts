@@ -2,9 +2,6 @@ import { LEGAL_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION } from '@pu
 
 import type { Consent } from './types'
 
-// The new text takes effect at midnight Korea time; until then the previous version still counts.
-const EFFECTIVE_AT = new Date(`${LEGAL_EFFECTIVE_DATE}T00:00:00+09:00`)
-
 const DOTTED = /^\d+(\.\d+)*$/
 
 const parts = (version: string) => version.split('.').map(Number)
@@ -20,9 +17,11 @@ export const isAtLeast = (version: string | null | undefined, floor: string) => 
   return true
 }
 
-export const versionInForce = (now: Date = new Date()) => (now < EFFECTIVE_AT ? LEGAL_PREVIOUS_VERSION : LEGAL_VERSION)
+// The new text takes effect at midnight Korea time on its date. With no date yet (the notice has not gone out), the previous version stays in force.
+export const versionInForce = (now: Date = new Date(), effectiveDate: string | null = LEGAL_EFFECTIVE_DATE) =>
+  effectiveDate && now >= new Date(`${effectiveDate}T00:00:00+09:00`) ? LEGAL_VERSION : LEGAL_PREVIOUS_VERSION
 
 // Sign-up terms are stored apart from account creation, so every login checks them (the app and the web share this).
 // A version older than the one in force sends the account back to consent; a newer one, agreed in a newer build, passes.
-export const needsTerms = (consent: Pick<Consent, 'terms'>, now: Date = new Date()) =>
-  !consent.terms?.age14At || !consent.terms.serviceTermsAt || !consent.terms.privacyAt || !isAtLeast(consent.terms.version, versionInForce(now))
+export const needsTerms = (consent: Pick<Consent, 'terms'>, now: Date = new Date(), effectiveDate: string | null = LEGAL_EFFECTIVE_DATE) =>
+  !consent.terms?.age14At || !consent.terms.serviceTermsAt || !consent.terms.privacyAt || !isAtLeast(consent.terms.version, versionInForce(now, effectiveDate))

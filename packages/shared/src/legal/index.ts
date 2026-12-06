@@ -1,3 +1,3 @@
 export { LEGAL_DOCUMENTS, legalDocuments, legalEffectiveLabel, legalMarkdown } from './documents'
-export { LEGAL_EFFECTIVE_DATE, LEGAL_OPERATOR, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, businessLines } from './operator'
+export { LEGAL_EFFECTIVE_DATE, LEGAL_OPERATOR, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, businessLines, effectiveDateText } from './operator'
 export type { LegalArticle, LegalBlock, LegalDocument, LegalDocumentKey, LegalOperator, LegalSurface } from './types'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LEGAL_DOCUMENTS, LEGAL_EFFECTIVE_DATE, LEGAL_OPERATOR, LEGAL_VERSION, legalDocuments, legalMarkdown, type LegalDocument, type LegalDocumentKey, type LegalOperator } from '../index'
+import { LEGAL_DOCUMENTS, LEGAL_EFFECTIVE_DATE, LEGAL_OPERATOR, LEGAL_VERSION, effectiveDateText, legalDocuments, legalEffectiveLabel, legalMarkdown, type LegalDocument, type LegalDocumentKey, type LegalOperator } from '../index'
 
 const BUSINESS: LegalOperator = {
   kind: 'business',
@@ -116,20 +116,26 @@ describe('legal documents', () => {
       for (const row of ['기억 |', '예약 |', '| Push Bot 입장 |', '| Push Bot 입장과 초대 기록 |']) expect(policy).toContain(row)
       const terms = text(documents.termsOfService)
       expect(terms).not.toContain('휴대폰 번호로만 로그인')
-      for (const rule of ['Push Bot 앱(iOS)', '처음 200명까지', '초대 링크를 2개까지', '초대 링크로 들어온 이용자도 2개까지', '대기명단에는 휴대폰 번호를 인증한 이용자만', '이미 Push에 가입한 이용자도', 'Push Bot에서도 Push 앱과 같은 방법으로 가입하고 로그인합니다', '로그인 방법(Google, Apple, GitHub 계정, 휴대폰 번호)과 플랜에 관계없이', 'Push와 Push Bot에서 함께 탈퇴됩니다']) expect(terms).toContain(rule)
+      for (const rule of ['Push Bot 앱(iOS)', '처음 200명까지', '초대 링크를 2개까지', '초대 링크로 들어온 이용자도 2개까지', '대기명단에는 휴대폰 번호를 인증한 이용자만', '이미 Push에 가입한 이용자도', 'Push Bot에서도 Push 앱과 같은 방법으로 가입하고 로그인합니다', '로그인 방법(Google, Apple, GitHub 계정, 휴대폰 번호)과 관계없이 이 조건을 따릅니다', '유료 플랜을 구독 중인 이용자는 선착순이나 초대와 관계없이 바로 들어올 수 있으며, 구독이 끝나도 이미 들어온 계정은 Push Bot을 계속 쓸 수 있습니다', '운영자는 정한 시점에 제6항부터 제8항까지의 선착순, 초대, 대기명단 제한을 풀 수 있습니다', 'Push와 Push Bot에서 함께 탈퇴됩니다']) expect(terms).toContain(rule)
     }
   })
 
-  it('dates version 1.1 and keeps the change history, on both surfaces', () => {
+  it('leaves the 1.1 date to the notice and keeps the change history, on both surfaces', () => {
     expect(LEGAL_VERSION).toBe('1.1')
-    expect(LEGAL_EFFECTIVE_DATE).toBe('2027-01-05')
+    expect(LEGAL_EFFECTIVE_DATE).toBeNull()
     for (const documents of SURFACES) {
-      for (const document of Object.values(documents)) expect(legalMarkdown(document)).toContain('시행일 2027년 1월 5일 · 버전 1.1')
+      for (const document of Object.values(documents)) expect(legalMarkdown(document)).toContain('시행일 고지한 날부터 30일이 지난 날 · 버전 1.1')
       for (const key of ['privacyPolicy', 'termsOfService'] as const) {
         expect(text(documents[key])).toContain('| 1.0 | 2026년 11월 9일 | 처음 시행 |')
-        expect(text(documents[key])).toMatch(/\| 1\.1 \| 2027년 1월 5일 \| [^|]*Push Bot/)
+        expect(text(documents[key])).toMatch(/\| 1\.1 \| 고지한 날부터 30일이 지난 날 \| [^|]*Push Bot/)
       }
+      expect(text(documents.termsOfService)).toContain('이 약관은 고지한 날부터 30일이 지난 날부터 시행합니다.')
     }
+  })
+
+  it('dates a document from the notice once LEGAL_EFFECTIVE_DATE is set', () => {
+    expect(effectiveDateText('2027-01-05')).toBe('2027년 1월 5일')
+    expect(legalEffectiveLabel({ ...LEGAL_DOCUMENTS.termsOfService, effectiveDate: '2027-01-05' })).toBe('시행일 2027년 1월 5일 · 버전 1.1')
   })
 
   it('keeps Stripe only for past payment records, on both surfaces', () => {
