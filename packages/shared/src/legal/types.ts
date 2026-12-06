@@ -13,7 +13,7 @@ export type LegalDocument = {
   key: LegalDocumentKey
   title: string
   version: string
-  effectiveDate: string
+  effectiveDate: string | null
   intro: readonly LegalBlock[]
   articles: readonly LegalArticle[]
 }

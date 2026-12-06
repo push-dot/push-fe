@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LEGAL_DOCUMENTS, LEGAL_OPERATOR, legalDocuments, legalMarkdown, type LegalDocument, type LegalDocumentKey, type LegalOperator } from '../index'
+import { LEGAL_DOCUMENTS, LEGAL_EFFECTIVE_DATE, LEGAL_OPERATOR, LEGAL_VERSION, effectiveDateText, legalDocuments, legalEffectiveLabel, legalMarkdown, type LegalDocument, type LegalDocumentKey, type LegalOperator } from '../index'
 
 const BUSINESS: LegalOperator = {
   kind: 'business',
@@ -105,6 +105,66 @@ describe('legal documents', () => {
   it('says usage records outlive a deleted chat without its content, on both surfaces', () => {
     expect(text(LEGAL_DOCUMENTS.privacyPolicy)).toContain('에이전트의 사용 기록(쓴 모델, 처리한 분량)도 잔액 계산에 쓰므로, 이용자가 대화를 지운 뒤에도 대화 내용 없이 계정이 있는 동안 보관합니다.')
     expect(text(APP_DOCUMENTS.privacyPolicy)).toContain('Bot의 사용 기록(쓴 모델, 처리한 분량)도 잔액 계산에 쓰므로, 이용자가 대화를 지운 뒤에도 대화 내용 없이 계정이 있는 동안 보관합니다.')
+  })
+
+  it('names the real SMS path and the Push Bot data and entry rules, on both surfaces', () => {
+    for (const documents of SURFACES) {
+      const policy = text(documents.privacyPolicy)
+      expect(policy).not.toContain('솔라피')
+      expect(policy).toContain('| 네이버클라우드 주식회사 | 휴대폰 인증번호 문자 발송 |')
+      expect(policy).toMatch(/\| 말레이시아 \| [^|]*휴대폰 번호와 인증 문자 내용\(인증번호\) \|/)
+      for (const row of ['기억 |', '예약 |', '| Push Bot 입장 |', '| Push Bot 입장과 초대 기록 |']) expect(policy).toContain(row)
+      const terms = text(documents.termsOfService)
+      expect(terms).not.toContain('휴대폰 번호로만 로그인')
+      for (const rule of ['Push Bot 앱(iOS)', '처음 200명까지', '초대 링크를 2개까지', '초대 링크로 들어온 이용자도 2개까지', '대기명단에는 휴대폰 번호를 인증한 이용자만', '이미 Push에 가입한 이용자도', 'Push Bot에서도 Push 앱과 같은 방법으로 가입하고 로그인합니다', '로그인 방법(Google, Apple, GitHub 계정, 휴대폰 번호)과 관계없이 이 조건을 따릅니다', '유료 플랜을 구독 중인 이용자는 선착순이나 초대와 관계없이 바로 들어올 수 있으며, 구독이 끝나도 이미 들어온 계정은 Push Bot을 계속 쓸 수 있습니다', '운영자는 정한 시점에 제6항부터 제8항까지의 선착순, 초대, 대기명단 제한을 풀 수 있습니다', 'Push와 Push Bot에서 함께 탈퇴됩니다']) expect(terms).toContain(rule)
+    }
+  })
+
+  it('starts 1.1 on the day it ships and keeps the change history, on both surfaces', () => {
+    expect(LEGAL_VERSION).toBe('1.1')
+    expect(LEGAL_EFFECTIVE_DATE).toBeNull()
+    expect(effectiveDateText(null)).toBe('공개한 날')
+    for (const documents of SURFACES) {
+      for (const document of Object.values(documents)) {
+        expect(legalMarkdown(document)).toContain('시행일 공개한 날 · 버전 1.1')
+        expect(legalMarkdown(document)).not.toContain('고지한 날부터 30일이 지난 날')
+      }
+      for (const key of ['privacyPolicy', 'termsOfService'] as const) {
+        expect(text(documents[key])).toContain('| 1.0 | 2026년 11월 9일 | 처음 시행 |')
+        expect(text(documents[key])).toMatch(/\| 1\.1 \| 공개한 날 \| [^|]*Push Bot/)
+      }
+      expect(text(documents.termsOfService)).toContain('이 약관은 공개한 날부터 시행합니다.')
+    }
+  })
+
+  it('dates a document from the release day once LEGAL_EFFECTIVE_DATE is set', () => {
+    expect(effectiveDateText('2027-01-05')).toBe('2027년 1월 5일')
+    expect(legalEffectiveLabel({ ...LEGAL_DOCUMENTS.termsOfService, effectiveDate: '2027-01-05' })).toBe('시행일 2027년 1월 5일 · 버전 1.1')
+  })
+
+  it('keeps Stripe only for past payment records, on both surfaces', () => {
+    for (const documents of SURFACES) {
+      const policy = text(documents.privacyPolicy)
+      expect(policy).toContain('| Stripe, Inc. | 예전에 Stripe로 한 기업 이용자의 결제 기록 보관(새 결제에는 쓰지 않음) |')
+      expect(policy).toMatch(/\| Stripe, Inc\.\(privacy@stripe\.com\) \| 미국 \| [^|]+ \| 지난 결제 기록 보관\(새 결제에는 쓰지 않음\) \| 거래한 날부터 5년/)
+    }
+  })
+
+  it('makes conversation memory an optional consent kept 365 days, on both surfaces', () => {
+    for (const documents of SURFACES) {
+      const policy = text(documents.privacyPolicy)
+      expect(policy).toMatch(/\| (에이전트|Bot) 대화 기억 \| [^|]*검색에 쓰는 숫자 값[^|]*\| 선택 \|/)
+      expect(policy).toContain('동의한 경우 지난 대화를 찾아 답변 품질을 높이는 데 반영')
+      expect(policy).toMatch(/\| (에이전트|Bot) 대화 기억 \| 저장한 날부터 365일[^|]*\| 동의 \|/)
+      expect(policy).toContain('AI 모델 학습에 쓰지 않습니다')
+      expect(policy).toContain('외부 AI 모델 제공사에 보내지 않습니다')
+      expect(policy).toContain('설정 › Bot › 대화 기억에서 끄면 저장된 대화 기억을 모두 지우고')
+      const consent = text(documents.privacyConsent)
+      expect(consent).toContain('대화 기억은 선택 항목이고 처음에는 꺼져 있습니다')
+      expect(consent).toContain('대화 기억은 선택이므로 동의하지 않아도')
+      expect(consent).toContain('저장한 날부터 365일이 지나면 지웁니다')
+      expect(consent).toMatch(/\| 선택 \| (에이전트|Bot) 대화 기억\([^)]*검색에 쓰는 숫자 값\)/)
+    }
   })
 
   it('calls the operator 운영자 and never 회사', () => {
