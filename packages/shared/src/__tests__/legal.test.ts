@@ -107,6 +107,18 @@ describe('legal documents', () => {
     expect(text(APP_DOCUMENTS.privacyPolicy)).toContain('Bot의 사용 기록(쓴 모델, 처리한 분량)도 잔액 계산에 쓰므로, 이용자가 대화를 지운 뒤에도 대화 내용 없이 계정이 있는 동안 보관합니다.')
   })
 
+  it('names the real SMS path and the Push Bot data and entry rules, on both surfaces', () => {
+    for (const documents of SURFACES) {
+      const policy = text(documents.privacyPolicy)
+      expect(policy).not.toContain('솔라피')
+      expect(policy).toContain('| 네이버클라우드 주식회사 | 휴대폰 인증번호 문자 발송 |')
+      expect(policy).toMatch(/\| 말레이시아 \| [^|]*휴대폰 번호와 인증 문자 내용\(인증번호\) \|/)
+      for (const row of ['기억 |', '예약 |', '| Push Bot 입장 |', '| Push Bot 입장과 초대 기록 |']) expect(policy).toContain(row)
+      const terms = text(documents.termsOfService)
+      for (const rule of ['Push Bot 앱(iOS)', '처음 200명까지', '초대 링크를 2개까지', '초대 링크로 들어온 이용자도 2개까지', '대기명단에는 휴대폰 번호를 인증한 이용자만', '이미 Push에 가입한 이용자도', 'Push와 Push Bot에서 함께 탈퇴됩니다']) expect(terms).toContain(rule)
+    }
+  })
+
   it('calls the operator 운영자 and never 회사', () => {
     for (const document of Object.values(LEGAL_DOCUMENTS)) expect(text(document)).not.toMatch(/"회사"|회사(는|가|의) /)
   })
