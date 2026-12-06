@@ -7,7 +7,7 @@ export const privacyConsent: LegalDocument = {
   title: '개인정보 수집·이용 동의',
   version: LEGAL_VERSION,
   effectiveDate: LEGAL_EFFECTIVE_DATE,
-  intro: [p('Push 운영자는 「개인정보 보호법」 제15조에 따라 가입에 필요한 개인정보를 다음과 같이 수집하고 이용합니다. {agent} 대화 기억은 선택 항목이며, 동의하지 않아도 {agent}{을/를} 쓸 수 있습니다.')],
+  intro: [p('Push 운영자는 「개인정보 보호법」 제15조에 따라 가입에 필요한 개인정보를 다음과 같이 수집하고 이용합니다. {agent} 대화 기억은 선택 항목이고 처음에는 꺼져 있습니다. 동의하지 않아도 {agent}{을/를} 쓸 수 있습니다.')],
   articles: [
     {
       heading: '1. 수집·이용 목적',
@@ -21,7 +21,7 @@ export const privacyConsent: LegalDocument = {
           ['필수', '휴대폰 번호, 로그인한 계정(Google, Apple, GitHub)의 고유 식별값, 그 계정이 알려 주는 이름과 이메일 주소, 약관 동의 기록'],
           ['기업 이메일 가입', '이메일 주소, 비밀번호(되돌릴 수 없게 암호화해 저장), 이름, 약관 동의 기록'],
           ['기능을 쓸 때', '허브 프로필, 서류, {agent} 대화와 기억, 예약, Push Bot 입장과 초대 기록, 게시물, 지원 기록처럼 이용자가 기능을 쓰며 입력하는 정보'],
-          ['선택', '{agent} 대화 기억(Push Bot과 기업 {agent} 대화 포함, {agent}{와/과} 나눈 대화의 내용과 그 검색용 수치 표현), 동의한 시각과 동의한 문구의 버전'],
+          ['선택', '{agent} 대화 기억(Push Bot과 기업 {agent} 대화 포함, {agent}{와/과} 나눈 대화의 내용과 그 검색에 쓰는 숫자 값), 동의한 시각과 동의한 문구의 버전'],
         ),
       ],
     },
