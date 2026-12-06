@@ -177,16 +177,19 @@ export type UserLink = {
   createdAt: string
 }
 
-export type NotificationType = 'DEADLINE' | 'OFFER' | 'COMMENT' | 'AI_DONE' | 'APPLICATION_STAGE'
+export type NotificationType = 'DEADLINE' | 'OFFER' | 'COMMENT' | 'AI_DONE' | 'APPLICATION_STAGE' | 'NOTICE'
 export type AppNotification = {
   id: string
   type: NotificationType
   title: string
   body: string
-  target: { kind: 'posting' | 'offer' | 'post' | 'conversation' | 'calendar' | 'activity' | 'bot'; id: string }
+  target: { kind: 'posting' | 'offer' | 'post' | 'conversation' | 'calendar' | 'activity' | 'bot' | 'notice'; id: string; url?: string; effectiveOn?: string }
   readAt: string | null
   createdAt: string
 }
+
+/** The operator notice to show as a banner until its effective day (GET /me/notice). */
+export type CurrentNotice = { key: string; title: string; body: string; url: string; effectiveOn: string }
 
 export type WebNotificationType = NotificationType
 export type WebNotification = AppNotification
