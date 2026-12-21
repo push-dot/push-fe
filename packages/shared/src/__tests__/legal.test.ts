@@ -261,7 +261,7 @@ describe('legal documents', () => {
   it('states the paid terms price, refund route, and credit expiry on both surfaces', () => {
     for (const documents of SURFACES) {
       const paid = text(documents.paidTerms)
-      for (const line of ['44,000원', '149,000원', '14,000원', '사용 기한이 없고 플랜이 끝나도 남아 있습니다', '3영업일 안에 앱 마켓에 환불을 요청', LEGAL_OPERATOR.contactEmail]) expect(paid).toContain(line)
+      for (const line of ['44,000원', '149,000원', '14,000원', '29,000원', '140,000원', '280,000원', '사용 기한이 없고 플랜이 끝나도 남아 있습니다', '3영업일 안에 앱 마켓에 환불을 요청', LEGAL_OPERATOR.contactEmail]) expect(paid).toContain(line)
     }
   })
 
