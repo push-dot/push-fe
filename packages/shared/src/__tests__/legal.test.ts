@@ -234,24 +234,35 @@ describe('legal documents', () => {
   })
 
   it('numbers articles without gaps', () => {
-    const labels = LEGAL_DOCUMENTS.termsOfService.articles.flatMap((article) => {
-      const match = article.heading.match(/^제(\d+)조(?:의(\d+))?/)
-      return match ? [match[2] ? `${match[1]}의${match[2]}` : match[1]] : []
-    })
-    let base = 0
-    let sub = 1
-    const expected = labels.map((label) => {
-      if (!label.includes('의')) {
-        base += 1
-        sub = 1
-        return `${base}`
-      }
-      sub += 1
-      return `${base}의${sub}`
-    })
-    expect(labels).toEqual(expected)
+    const check = (document: LegalDocument) => {
+      const labels = document.articles.flatMap((article) => {
+        const match = article.heading.match(/^제(\d+)조(?:의(\d+))?/)
+        return match ? [match[2] ? `${match[1]}의${match[2]}` : match[1]] : []
+      })
+      let base = 0
+      let sub = 1
+      const expected = labels.map((label) => {
+        if (!label.includes('의')) {
+          base += 1
+          sub = 1
+          return `${base}`
+        }
+        sub += 1
+        return `${base}의${sub}`
+      })
+      expect(labels).toEqual(expected)
+    }
+    check(LEGAL_DOCUMENTS.termsOfService)
+    check(LEGAL_DOCUMENTS.paidTerms)
     const sections = LEGAL_DOCUMENTS.privacyPolicy.articles.map((article) => Number(article.heading.split('.')[0]))
     expect(sections).toEqual(sections.map((_, index) => index + 1))
+  })
+
+  it('states the paid terms price, refund route, and credit expiry on both surfaces', () => {
+    for (const documents of SURFACES) {
+      const paid = text(documents.paidTerms)
+      for (const line of ['44,000원', '149,000원', '14,000원', '사용 기한이 없고 플랜이 끝나도 남아 있습니다', '3영업일 안에 앱 마켓에 환불을 요청', LEGAL_OPERATOR.contactEmail]) expect(paid).toContain(line)
+    }
   })
 
   it('states the document purge and the employer email sign-up items', () => {

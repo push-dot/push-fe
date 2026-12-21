@@ -1,5 +1,6 @@
 import { marketingConsent, privacyConsent } from './consents'
 import { LEGAL_OPERATOR, effectiveDateText } from './operator'
+import { paidTerms } from './paid-terms'
 import { privacyPolicy } from './privacy-policy'
 import { renderLegal } from './surface'
 import { termsOfService } from './terms-of-service'
@@ -10,6 +11,7 @@ export const legalDocuments = (operator: LegalOperator, surface: LegalSurface = 
   privacyPolicy: renderLegal(privacyPolicy(operator), surface, operator),
   privacyConsent: renderLegal(privacyConsent, surface, operator),
   marketingConsent: renderLegal(marketingConsent, surface, operator),
+  paidTerms: renderLegal(paidTerms(operator), surface, operator),
 })
 
 export const LEGAL_DOCUMENTS = legalDocuments(LEGAL_OPERATOR)
