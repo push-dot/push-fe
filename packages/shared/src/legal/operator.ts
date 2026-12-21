@@ -36,6 +36,7 @@ export const businessLines = (operator: LegalOperator): readonly string[] =>
         `주소 ${operator.address}`,
         `대표전화 ${operator.phone}`,
         `이메일 ${operator.contactEmail}`,
+        `호스팅서비스 제공자 ${HOSTING_PROVIDERS}`,
       ]
     : []
 
