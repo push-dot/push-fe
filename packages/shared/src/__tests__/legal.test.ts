@@ -143,26 +143,36 @@ describe('legal documents', () => {
     }
   })
 
-  it('starts 1.1 on the day it ships and keeps the change history, on both surfaces', () => {
-    expect(LEGAL_VERSION).toBe('1.1')
-    expect(LEGAL_EFFECTIVE_DATE).toBeNull()
+  it('starts 1.3 on the release day and keeps the change history, on both surfaces', () => {
+    expect(LEGAL_VERSION).toBe('1.3')
+    expect(LEGAL_EFFECTIVE_DATE).toBe('2027-01-20')
     expect(effectiveDateText(null)).toBe('공개한 날')
     for (const documents of SURFACES) {
       for (const document of Object.values(documents)) {
-        expect(legalMarkdown(document)).toContain('시행일 공개한 날 · 버전 1.1')
+        expect(legalMarkdown(document)).toContain('시행일 2027년 1월 20일 · 버전 1.3')
         expect(legalMarkdown(document)).not.toContain('고지한 날부터 30일이 지난 날')
       }
       for (const key of ['privacyPolicy', 'termsOfService'] as const) {
         expect(text(documents[key])).toContain('| 1.0 | 2026년 11월 9일 | 처음 시행 |')
-        expect(text(documents[key])).toMatch(/\| 1\.1 \| 공개한 날 \| [^|]*Push Bot/)
+        expect(text(documents[key])).toMatch(/\| 1\.1 \| 2026년 12월 20일 \| [^|]*Push Bot/)
+        expect(text(documents[key])).toMatch(/\| 1\.3 \| 2027년 1월 20일 \|/)
       }
-      expect(text(documents.termsOfService)).toContain('이 약관은 공개한 날부터 시행합니다.')
+      expect(text(documents.termsOfService)).toContain('이 약관은 2027년 1월 20일부터 시행합니다. 다만 공개한 날 이후 새로 가입하거나 처음 결제하는 이용자에게는 공개한 날부터 적용합니다.')
+    }
+  })
+
+  it('uses one version and effective date for the three main documents', () => {
+    for (const documents of SURFACES) {
+      for (const key of ['termsOfService', 'privacyPolicy', 'paidTerms'] as const) {
+        expect(documents[key].version).toBe(LEGAL_VERSION)
+        expect(documents[key].effectiveDate).toBe(LEGAL_EFFECTIVE_DATE)
+      }
     }
   })
 
   it('dates a document from the release day once LEGAL_EFFECTIVE_DATE is set', () => {
     expect(effectiveDateText('2027-01-05')).toBe('2027년 1월 5일')
-    expect(legalEffectiveLabel({ ...LEGAL_DOCUMENTS.termsOfService, effectiveDate: '2027-01-05' })).toBe('시행일 2027년 1월 5일 · 버전 1.1')
+    expect(legalEffectiveLabel({ ...LEGAL_DOCUMENTS.termsOfService, effectiveDate: '2027-01-05' })).toBe('시행일 2027년 1월 5일 · 버전 1.3')
   })
 
   it('keeps Stripe only for past payment records, on both surfaces', () => {
@@ -234,10 +244,35 @@ describe('legal documents', () => {
   })
 
   it('numbers articles without gaps', () => {
-    const numbers = LEGAL_DOCUMENTS.termsOfService.articles.flatMap((article) => article.heading.match(/^제(\d+)조/)?.[1] ?? []).map(Number)
-    expect(numbers).toEqual(numbers.map((_, index) => index + 1))
+    const check = (document: LegalDocument) => {
+      const labels = document.articles.flatMap((article) => {
+        const match = article.heading.match(/^제(\d+)조(?:의(\d+))?/)
+        return match ? [match[2] ? `${match[1]}의${match[2]}` : match[1]] : []
+      })
+      let base = 0
+      let sub = 1
+      const expected = labels.map((label) => {
+        if (!label.includes('의')) {
+          base += 1
+          sub = 1
+          return `${base}`
+        }
+        sub += 1
+        return `${base}의${sub}`
+      })
+      expect(labels).toEqual(expected)
+    }
+    check(LEGAL_DOCUMENTS.termsOfService)
+    check(LEGAL_DOCUMENTS.paidTerms)
     const sections = LEGAL_DOCUMENTS.privacyPolicy.articles.map((article) => Number(article.heading.split('.')[0]))
     expect(sections).toEqual(sections.map((_, index) => index + 1))
+  })
+
+  it('states the paid terms price, refund route, and credit expiry on both surfaces', () => {
+    for (const documents of SURFACES) {
+      const paid = text(documents.paidTerms)
+      for (const line of ['44,000원', '149,000원', '14,000원', '29,000원', '140,000원', '280,000원', '사용 기한이 없고 플랜이 끝나도 남아 있습니다', '3영업일 안에 앱 마켓에 환불을 요청', LEGAL_OPERATOR.contactEmail]) expect(paid).toContain(line)
+    }
   })
 
   it('states the document purge and the employer email sign-up items', () => {
