@@ -1,11 +1,14 @@
 import type { LegalBlock, LegalOperator } from './types'
 
-export const LEGAL_VERSION = '1.1'
-// null until 1.1 ships; then the release day, as 'YYYY-MM-DD'. The only line to change.
-export const LEGAL_EFFECTIVE_DATE: string | null = null
+export const LEGAL_VERSION = '1.3'
+// 머지일 + 30일, 머지 직전에 이 줄만 다시 계산.
+export const LEGAL_EFFECTIVE_DATE: string | null = '2027-01-20'
 // The version in force until LEGAL_EFFECTIVE_DATE, and the date it took effect.
-export const LEGAL_PREVIOUS_VERSION = '1.0'
-export const LEGAL_PREVIOUS_EFFECTIVE_DATE = '2026-11-09'
+export const LEGAL_PREVIOUS_VERSION = '1.1'
+export const LEGAL_PREVIOUS_EFFECTIVE_DATE = '2026-12-20'
+// The first published version, and the date it took effect.
+export const LEGAL_FIRST_VERSION = '1.0'
+export const LEGAL_FIRST_EFFECTIVE_DATE = '2026-11-09'
 
 export const LEGAL_OPERATOR: LegalOperator = {
   kind: 'business',

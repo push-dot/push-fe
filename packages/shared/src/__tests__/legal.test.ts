@@ -143,26 +143,36 @@ describe('legal documents', () => {
     }
   })
 
-  it('starts 1.1 on the day it ships and keeps the change history, on both surfaces', () => {
-    expect(LEGAL_VERSION).toBe('1.1')
-    expect(LEGAL_EFFECTIVE_DATE).toBeNull()
+  it('starts 1.3 on the release day and keeps the change history, on both surfaces', () => {
+    expect(LEGAL_VERSION).toBe('1.3')
+    expect(LEGAL_EFFECTIVE_DATE).toBe('2027-01-20')
     expect(effectiveDateText(null)).toBe('공개한 날')
     for (const documents of SURFACES) {
       for (const document of Object.values(documents)) {
-        expect(legalMarkdown(document)).toContain('시행일 공개한 날 · 버전 1.1')
+        expect(legalMarkdown(document)).toContain('시행일 2027년 1월 20일 · 버전 1.3')
         expect(legalMarkdown(document)).not.toContain('고지한 날부터 30일이 지난 날')
       }
       for (const key of ['privacyPolicy', 'termsOfService'] as const) {
         expect(text(documents[key])).toContain('| 1.0 | 2026년 11월 9일 | 처음 시행 |')
-        expect(text(documents[key])).toMatch(/\| 1\.1 \| 공개한 날 \| [^|]*Push Bot/)
+        expect(text(documents[key])).toMatch(/\| 1\.1 \| 2026년 12월 20일 \| [^|]*Push Bot/)
+        expect(text(documents[key])).toMatch(/\| 1\.3 \| 2027년 1월 20일 \|/)
       }
-      expect(text(documents.termsOfService)).toContain('이 약관은 공개한 날부터 시행합니다.')
+      expect(text(documents.termsOfService)).toContain('이 약관은 2027년 1월 20일부터 시행합니다. 다만 공개한 날 이후 새로 가입하거나 처음 결제하는 이용자에게는 공개한 날부터 적용합니다.')
+    }
+  })
+
+  it('uses one version and effective date for the three main documents', () => {
+    for (const documents of SURFACES) {
+      for (const key of ['termsOfService', 'privacyPolicy', 'paidTerms'] as const) {
+        expect(documents[key].version).toBe(LEGAL_VERSION)
+        expect(documents[key].effectiveDate).toBe(LEGAL_EFFECTIVE_DATE)
+      }
     }
   })
 
   it('dates a document from the release day once LEGAL_EFFECTIVE_DATE is set', () => {
     expect(effectiveDateText('2027-01-05')).toBe('2027년 1월 5일')
-    expect(legalEffectiveLabel({ ...LEGAL_DOCUMENTS.termsOfService, effectiveDate: '2027-01-05' })).toBe('시행일 2027년 1월 5일 · 버전 1.1')
+    expect(legalEffectiveLabel({ ...LEGAL_DOCUMENTS.termsOfService, effectiveDate: '2027-01-05' })).toBe('시행일 2027년 1월 5일 · 버전 1.3')
   })
 
   it('keeps Stripe only for past payment records, on both surfaces', () => {

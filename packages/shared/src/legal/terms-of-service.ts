@@ -1,5 +1,5 @@
 import { ol, p, table, ul } from './blocks'
-import { LEGAL_EFFECTIVE_DATE, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, effectiveDateText, koreanDate, operatorBlocks } from './operator'
+import { LEGAL_EFFECTIVE_DATE, LEGAL_FIRST_EFFECTIVE_DATE, LEGAL_FIRST_VERSION, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, effectiveDateText, koreanDate, operatorBlocks } from './operator'
 import { REFERENCE_STORED, REFERENCE_USE } from './privacy-policy'
 import type { LegalDocument, LegalOperator } from './types'
 
@@ -368,8 +368,13 @@ export const termsOfService = (operator: LegalOperator): LegalDocument => ({
     {
       heading: '부칙',
       blocks: [
-        p(`이 약관은 ${effectiveDateText(LEGAL_EFFECTIVE_DATE)}부터 시행합니다.`),
-        table(['버전', '시행일', '내용'], [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), '처음 시행'], [LEGAL_VERSION, effectiveDateText(LEGAL_EFFECTIVE_DATE), 'Push Bot 앱(iOS)을 서비스에 넣고, Push Bot 입장 조건(선착순 200명, 1인 2명 초대, 대기명단, 유료 구독자 바로 입장)과 Push·Push Bot 함께 탈퇴를 넣음']),
+        p(`이 약관은 ${effectiveDateText(LEGAL_EFFECTIVE_DATE)}부터 시행합니다. 다만 공개한 날 이후 새로 가입하거나 처음 결제하는 이용자에게는 공개한 날부터 적용합니다.`),
+        table(
+          ['버전', '시행일', '내용'],
+          [LEGAL_FIRST_VERSION, koreanDate(LEGAL_FIRST_EFFECTIVE_DATE), '처음 시행'],
+          [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), 'Push Bot 앱(iOS)을 서비스에 넣고, Push Bot 입장 조건(선착순 200명, 1인 2명 초대, 대기명단, 유료 구독자 바로 입장)과 Push·Push Bot 함께 탈퇴를 넣음'],
+          [LEGAL_VERSION, effectiveDateText(LEGAL_EFFECTIVE_DATE), '제9조의2(외부 사이트 작업)와 제9조의3(Code의 GitHub 쓰기)을 더하고, 참고 데이터를 선택 동의로 바꾸고, 요금을 부가세 포함 원화로 바꾸고, 환불 경로와 요금 변경 동의, AI 기본법 사전 고지를 넣음'],
+        ),
       ],
     },
   ],

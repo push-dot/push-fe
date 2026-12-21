@@ -1,5 +1,5 @@
 import { ol, p, table, ul } from './blocks'
-import { LEGAL_EFFECTIVE_DATE, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, effectiveDateText, koreanDate, privacyOfficerBlocks } from './operator'
+import { LEGAL_EFFECTIVE_DATE, LEGAL_FIRST_EFFECTIVE_DATE, LEGAL_FIRST_VERSION, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, effectiveDateText, koreanDate, privacyOfficerBlocks } from './operator'
 import type { LegalDocument, LegalOperator } from './types'
 
 export const REFERENCE_STORED =
@@ -287,7 +287,13 @@ export const privacyPolicy = (operator: LegalOperator): LegalDocument => ({
       heading: '15. 처리방침의 변경',
       blocks: [
         p('운영자는 이 처리방침을 바꾸면 시행 7일 전부터 서비스 공지로 알립니다. 수집 항목이 늘거나 제3자 제공이 생기는 등 이용자의 권리에 중요한 변경은 시행 30일 전부터 알리고, 필요하면 동의를 다시 받습니다.'),
-        table(['버전', '시행일', '내용'], [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), '처음 시행'], [LEGAL_VERSION, effectiveDateText(LEGAL_EFFECTIVE_DATE), 'Push Bot 앱(iOS)과 그 입장 조건(선착순, 초대, 대기명단), {agent} 기억, {agent} 대화 기억(선택 동의), 인증 문자 수탁자(네이버클라우드)와 문자 중계 서버를 넣고, Stripe를 지난 결제 기록 보관용으로 적음']),
+        p(`이 처리방침은 ${effectiveDateText(LEGAL_EFFECTIVE_DATE)}부터 시행합니다. 다만 공개한 날 이후 새로 가입하거나 처음 결제하는 이용자에게는 공개한 날부터 적용합니다.`),
+        table(
+          ['버전', '시행일', '내용'],
+          [LEGAL_FIRST_VERSION, koreanDate(LEGAL_FIRST_EFFECTIVE_DATE), '처음 시행'],
+          [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), 'Push Bot 앱(iOS)과 그 입장 조건(선착순, 초대, 대기명단), {agent} 기억, {agent} 대화 기억(선택 동의), 인증 문자 수탁자(네이버클라우드)와 문자 중계 서버를 넣고, Stripe를 지난 결제 기록 보관용으로 적음'],
+          [LEGAL_VERSION, effectiveDateText(LEGAL_EFFECTIVE_DATE), 'OpenAI·DeepInfra·Sentry·Datadog·Cloudflare R2 수탁과 국외 이전을 더하고, 참고 데이터 제공을 선택 동의로 나누고, Push Bot 앱 오류 보고를 넣음'],
+        ),
       ],
     },
   ],
