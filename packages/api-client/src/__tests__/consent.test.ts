@@ -17,6 +17,8 @@ const RELEASE_DATE = '2027-01-05'
 const AT = new Date(`${RELEASE_DATE}T00:00:00+09:00`)
 const BEFORE = new Date(AT.getTime() - 1)
 const LATER = new Date('2030-01-01T00:00:00Z')
+const AT_EFFECTIVE = new Date(`${LEGAL_EFFECTIVE_DATE}T00:00:00+09:00`)
+const BEFORE_EFFECTIVE = new Date(AT_EFFECTIVE.getTime() - 1)
 
 describe('needsTerms', () => {
   it('asks again until all three required terms are stored', () => {
@@ -29,6 +31,12 @@ describe('needsTerms', () => {
     expect(needsTerms({ terms: terms() })).toBe(false)
   })
 
+  it('sends a new signup to accept the latest version and lets it through before the effective date', () => {
+    expect(LEGAL_VERSION).toBe('1.3')
+    expect(needsTerms({}, BEFORE_EFFECTIVE)).toBe(true)
+    expect(needsTerms({ terms: terms({ version: LEGAL_VERSION }) }, BEFORE_EFFECTIVE)).toBe(false)
+  })
+
   it('keeps 1.1 valid while the 1.3 documents ship before the release day', () => {
     expect(LEGAL_PREVIOUS_VERSION).toBe('1.1')
     expect(LEGAL_VERSION).toBe('1.3')
@@ -39,13 +47,13 @@ describe('needsTerms', () => {
     expect(needsTerms({ terms: terms({ version: '1.3' }) }, LATER)).toBe(false)
   })
 
-  it('keeps the previous version valid until the release day at midnight Korea time, then asks for the new one', () => {
-    expect(versionInForce(BEFORE, RELEASE_DATE)).toBe('1.1')
-    expect(versionInForce(AT, RELEASE_DATE)).toBe('1.3')
-    expect(needsTerms({ terms: terms({ version: '1.1' }) }, BEFORE, RELEASE_DATE)).toBe(false)
-    expect(needsTerms({ terms: terms({ version: '1.1' }) }, AT, RELEASE_DATE)).toBe(true)
-    expect(needsTerms({ terms: terms({ version: '1.3' }) }, BEFORE, RELEASE_DATE)).toBe(false)
-    expect(needsTerms({ terms: terms({ version: '1.3' }) }, AT, RELEASE_DATE)).toBe(false)
+  it('keeps a 1.1 account valid until the effective date, then asks for 1.3', () => {
+    expect(versionInForce(BEFORE_EFFECTIVE)).toBe('1.1')
+    expect(versionInForce(AT_EFFECTIVE)).toBe('1.3')
+    expect(needsTerms({ terms: terms({ version: '1.1' }) }, BEFORE_EFFECTIVE)).toBe(false)
+    expect(needsTerms({ terms: terms({ version: '1.1' }) }, AT_EFFECTIVE)).toBe(true)
+    expect(needsTerms({ terms: terms({ version: '1.3' }) }, BEFORE_EFFECTIVE)).toBe(false)
+    expect(needsTerms({ terms: terms({ version: '1.3' }) }, AT_EFFECTIVE)).toBe(false)
   })
 
   it('never sends a newer agreement back, so builds on different versions do not bounce each other', () => {
