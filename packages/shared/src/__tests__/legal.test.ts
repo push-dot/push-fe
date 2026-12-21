@@ -234,8 +234,22 @@ describe('legal documents', () => {
   })
 
   it('numbers articles without gaps', () => {
-    const numbers = LEGAL_DOCUMENTS.termsOfService.articles.flatMap((article) => article.heading.match(/^제(\d+)조/)?.[1] ?? []).map(Number)
-    expect(numbers).toEqual(numbers.map((_, index) => index + 1))
+    const labels = LEGAL_DOCUMENTS.termsOfService.articles.flatMap((article) => {
+      const match = article.heading.match(/^제(\d+)조(?:의(\d+))?/)
+      return match ? [match[2] ? `${match[1]}의${match[2]}` : match[1]] : []
+    })
+    let base = 0
+    let sub = 1
+    const expected = labels.map((label) => {
+      if (!label.includes('의')) {
+        base += 1
+        sub = 1
+        return `${base}`
+      }
+      sub += 1
+      return `${base}의${sub}`
+    })
+    expect(labels).toEqual(expected)
     const sections = LEGAL_DOCUMENTS.privacyPolicy.articles.map((article) => Number(article.heading.split('.')[0]))
     expect(sections).toEqual(sections.map((_, index) => index + 1))
   })
