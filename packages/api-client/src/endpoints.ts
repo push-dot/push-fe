@@ -269,6 +269,7 @@ export const createApi = (c: Client) => ({
       unwrap(c.patch<DataEnvelope<Conversation>>(`conversations/${id}`, { body: { expectedRevision, title } })),
     archive: (id: string, expectedRevision: number) =>
       unwrap(c.post<DataEnvelope<Conversation>>(`conversations/${id}/archive`, { body: { expectedRevision } })),
+    delete: (id: string) => c.delete<void>(`conversations/${id}`),
     messages: (id: string, p: PageParams = {}) =>
       c.get<ListEnvelope<Message>>(`conversations/${id}/messages`, { query: p }),
     turns: (id: string, p: PageParams = {}) =>
