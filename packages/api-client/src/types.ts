@@ -253,6 +253,8 @@ export type ProfileDraft = {
 export type ApplicationStage =
   | 'DISCOVERED' | 'PREPARING' | 'READY' | 'APPLIED' | 'SCREENING'
   | 'INTERVIEW' | 'OFFER' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN'
+export type CompanyConsentInput = { agreed: true; version: string }
+
 export type Application = {
   id: string
   revision: number
@@ -263,6 +265,7 @@ export type Application = {
   appliedAt: string | null
   createdAt: string
   fitScore?: number | null
+  companyConsent?: { version: string; agreedAt: string } | null
 }
 
 export type Conversation = {

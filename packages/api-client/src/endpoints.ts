@@ -3,7 +3,7 @@ import { readEvents } from './sse'
 import { ApiError } from './errors'
 import { TERMINAL_STREAM_EVENTS } from './constants'
 import type {
-  AccessMode, AccountType, AiOptions, ApprovalResolution, ArchivedDocument, CompanyInvite, UpdateCompanyInput, ChatIntent, GenerateDocumentInput, JobAccepted, QueueJob, UploadedSource, AppNotification, CurrentNotice, ApplicantCounts, ApplicantDetail, ApplicantSummary, Application, ApplicationStage, BillingStatus,
+  AccessMode, AccountType, AiOptions, ApprovalResolution, ArchivedDocument, CompanyConsentInput, CompanyInvite, UpdateCompanyInput, ChatIntent, GenerateDocumentInput, JobAccepted, QueueJob, UploadedSource, AppNotification, CurrentNotice, ApplicantCounts, ApplicantDetail, ApplicantSummary, Application, ApplicationStage, BillingStatus,
   CalendarEvent, Comment, CreateCalendarEventInput, GoogleIntegration, Company, CompanyBillingStatus, CompanyMember, TossBillingAuth, TossBillingConfirmInput, TossBillingConfirmResult, TossTopupConfirmInput, TossTopupConfirmResult, TossTopupOrder, CompanyPosting, Consent, ConsentPatch, Conversation, ConversationAttachment, CreatePostingInput,
   BlockedUser, BusinessInput, ConversationListItem, DataEnvelope, EmailSignupInput, EmployerPlan, EmployerStage, LedgerEntry, LinkKind, ListEnvelope, Me, Message, ConversationTurn,
   InvitePreview, Offer, MyPostsParams, OfferMessage, PageParams, CompanyVerification, Contact, ContactEmailSent, ContactPhoneResult, PhoneCodeSent, PhoneVerifyResult, Post, PostCategory, PostsListParams, ProfileDraft, Posting, PostingDetail, PostingFilters, Profile, ResumeDocument,
@@ -68,8 +68,10 @@ export const createApi = (c: Client) => ({
     get: (id: string) => unwrap(c.get<DataEnvelope<PostingDetail>>(`postings/${id}`)),
     bookmark: (id: string) => c.post<void>(`postings/${id}/bookmark`),
     unbookmark: (id: string) => c.delete<void>(`postings/${id}/bookmark`),
-    apply: (id: string, documentIds: string[], sourceIds: string[] = []) =>
-      unwrap(c.post<DataEnvelope<Application>>(`postings/${id}/apply`, { body: { documentIds, sourceIds } })),
+    apply: (id: string, documentIds: string[], sourceIds: string[] = [], companyConsent?: CompanyConsentInput) =>
+      unwrap(c.post<DataEnvelope<Application>>(`postings/${id}/apply`, {
+        body: companyConsent ? { documentIds, sourceIds, companyConsent } : { documentIds, sourceIds },
+      })),
     create: (body: CreatePostingInput) => unwrap(c.post<DataEnvelope<PostingDetail>>('postings', { body })),
     update: (id: string, body: UpdatePostingInput) => unwrap(c.patch<DataEnvelope<PostingDetail>>(`postings/${id}`, { body })),
     close: (id: string, expectedRevision: number) =>
