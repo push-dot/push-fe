@@ -25,6 +25,7 @@ describe('follow-up contract', () => {
     expectTypeOf<ArchivedDocument['purgeAt']>().toBeString()
     expectTypeOf<MessageAttachment['documentTitles']>().toEqualTypeOf<string[] | undefined>()
     expectTypeOf<Posting['isSample']>().toEqualTypeOf<boolean | undefined>()
+    expectTypeOf<Posting['applicationWithdrawn']>().toEqualTypeOf<boolean | undefined>()
     expectTypeOf<OriginalRemovedReason>().toEqualTypeOf<'RESIDENT_NUMBER'>()
     expectTypeOf<SourceItem['originalRemovedReason']>().toEqualTypeOf<'RESIDENT_NUMBER' | null | undefined>()
     expectTypeOf<SourceItem['textQuality']>().toEqualTypeOf<string | null | undefined>()

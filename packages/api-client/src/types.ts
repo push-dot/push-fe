@@ -49,6 +49,8 @@ export type Posting = {
   status?: PostingStatus
   /** A sample posting cannot receive applications. Missing means it is not a sample. */
   isSample?: boolean
+  /** The viewer withdrew an application to this posting. Missing means false; applied stays true. */
+  applicationWithdrawn?: boolean
 }
 
 /** Member-only fields push-be adds to the company list and to create; get, update and close answer newApplicantCount 0 and createdBy null. */
