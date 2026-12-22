@@ -29,7 +29,7 @@ describe('follow-up contract', () => {
     expectTypeOf<OriginalRemovedReason>().toEqualTypeOf<'RESIDENT_NUMBER'>()
     expectTypeOf<SourceItem['originalRemovedReason']>().toEqualTypeOf<'RESIDENT_NUMBER' | null | undefined>()
     expectTypeOf<SourceItem['textQuality']>().toEqualTypeOf<string | null | undefined>()
-    expectTypeOf<Consent['aiTransferValid']>().toEqualTypeOf<boolean | undefined>()
+    expectTypeOf<NonNullable<Consent['aiTransfer']>['aiTransferValid']>().toEqualTypeOf<boolean | undefined>()
     expectTypeOf<ConsentPatch>().toEqualTypeOf<
       | { referenceData: true; referenceDataVersion: string }
       | { referenceData: false }

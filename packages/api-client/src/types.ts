@@ -646,9 +646,7 @@ export type Consent = {
   referenceData: boolean
   updatedAt: string | null
   terms?: ConsentTerms
-  aiTransfer?: { version: string | null; at: string | null }
-  /** The server's answer to whether this account may send data to AI providers. Absent on older servers. */
-  aiTransferValid?: boolean
+  aiTransfer?: { version: string | null; at: string | null; aiTransferValid?: boolean }
   /** `available` is true once the server takes the reference data consent on its own. Absent on older servers. */
   referenceConsent?: { available: boolean; version: string | null; at: string | null; askAgain: boolean }
 }
