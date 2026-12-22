@@ -1,3 +1,4 @@
+export { APPLY_CONSENT } from './apply-consent'
 export { brandColor, registerBrandColors } from './brand-of'
 export { cardCareerLabel, careerLabel } from './career-label'
 export type { CopyLocale } from './copy-locale'
