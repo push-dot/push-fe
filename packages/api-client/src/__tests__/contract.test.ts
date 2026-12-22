@@ -5,9 +5,14 @@ import type {
   ApplicantDetail,
   ApplicantListItem,
   ArchivedDocument,
+  Consent,
+  ConsentPatch,
   InviteExpiredDetails,
   MessageAttachment,
+  OriginalRemovedReason,
+  Posting,
   ReferencedByEvidenceDetails,
+  SourceItem,
   Tenure,
 } from '../types'
 
@@ -19,6 +24,18 @@ describe('follow-up contract', () => {
     expectTypeOf<ArchivedDocument['archivedAt']>().toBeString()
     expectTypeOf<ArchivedDocument['purgeAt']>().toBeString()
     expectTypeOf<MessageAttachment['documentTitles']>().toEqualTypeOf<string[] | undefined>()
+    expectTypeOf<Posting['isSample']>().toEqualTypeOf<boolean | undefined>()
+    expectTypeOf<Posting['applicationWithdrawn']>().toEqualTypeOf<boolean | undefined>()
+    expectTypeOf<OriginalRemovedReason>().toEqualTypeOf<'RESIDENT_NUMBER'>()
+    expectTypeOf<SourceItem['originalRemovedReason']>().toEqualTypeOf<'RESIDENT_NUMBER' | null | undefined>()
+    expectTypeOf<SourceItem['textQuality']>().toEqualTypeOf<string | null | undefined>()
+    expectTypeOf<NonNullable<Consent['aiTransfer']>['aiTransferValid']>().toEqualTypeOf<boolean | undefined>()
+    expectTypeOf<ConsentPatch>().toEqualTypeOf<
+      | { referenceData: true; referenceDataVersion: string }
+      | { referenceData: false }
+      | { aiTransfer: true; aiTransferVersion: string }
+      | { aiTransfer: false }
+    >()
     expectTypeOf<Tenure>().toEqualTypeOf<'0' | '1-2' | '3-5' | '6-9' | '10+'>()
 
     const expired = {

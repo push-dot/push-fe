@@ -254,6 +254,8 @@ export const createApi = (c: Client) => ({
     list: (q: PageParams & { kind?: 'UPLOAD' | 'AI' } = {}) => c.get<ListEnvelope<SourceItem>>('sources', { query: q }),
     upload: (form: FormData) => unwrap(c.post<DataEnvelope<UploadedSource>>('sources', { form })),
     get: (id: string) => unwrap(c.get<DataEnvelope<Source>>(`sources/${id}`)),
+    rename: (id: string, fileName: string) =>
+      unwrap(c.patch<DataEnvelope<SourceItem>>(`sources/${id}`, { body: { fileName } })),
     profileDraft: (id: string) => unwrap(c.get<DataEnvelope<ProfileDraft>>(`sources/${id}/profile-draft`)),
     remove: (id: string) => c.delete<void>(`sources/${id}`),
     content: (id: string) => c.raw('GET', `sources/${encodeURIComponent(id)}/content`),
