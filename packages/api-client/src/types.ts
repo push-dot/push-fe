@@ -606,6 +606,16 @@ export type ConsentTerms = {
   privacyAt: string | null
   marketing: boolean
   marketingAt: string | null
+  /** The server's answer to "may this account go on without agreeing again?". Absent on older servers. */
+  termsValid?: boolean
+}
+export type LegalDocumentStatus = { version: string; effectiveOn: string; url: string }
+/** GET legal: the published version. `previous` is the version still in force until `effectiveOn`, else null. */
+export type LegalStatus = {
+  version: string
+  effectiveOn: string
+  documents: Record<'termsOfService' | 'privacyPolicy' | 'privacyConsent' | 'marketingConsent' | 'paidTerms', LegalDocumentStatus>
+  previous: { version: string; effectiveOn: string; termsOfServiceUrl: string; privacyPolicyUrl: string } | null
 }
 export type Consent = { referenceData: boolean; updatedAt: string | null; terms?: ConsentTerms }
 export type SignupTermsInput = {
@@ -659,6 +669,8 @@ export type EmailSignupInput = {
   /** The 약관·개인정보처리방침 checkbox; push-be #240 requires true for every email signup. */
   agreeTerms?: boolean
   consentReference?: boolean
+  /** The version of the terms the form showed. */
+  termsVersion?: string
 }
 
 export type VerifyIapInput = {
