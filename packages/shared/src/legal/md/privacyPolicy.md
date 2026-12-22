@@ -157,9 +157,9 @@ Push 서비스의 운영자(이하 "운영자")는 「개인정보 보호법」 
 | --- | --- |
 | OpenRouter, Inc. | 에이전트 요청을 AI 모델 제공사에 전달 |
 | Anthropic, PBC | AI 모델로 에이전트 요청 처리(PRO, ULTRA, 기업 플랜) |
-| Together Computer, Inc.(Together AI), Fireworks.ai, Inc., Novita AI | AI 모델로 에이전트 요청 처리(FREE 플랜), 모든 플랜의 웹 검색, 여러 자료 읽기, 기억과 대화 요약 정리 |
+| Together Computer, Inc.(Together AI), Fireworks.ai, Inc. | AI 모델로 에이전트 요청 처리(FREE 플랜), 모든 플랜의 웹 검색, 여러 자료 읽기, 기억과 대화 요약 정리 |
 | OpenAI, L.L.C. | AI 모델로 Code 세션 요청 처리(PRO, ULTRA) |
-| DeepInfra, Inc., Particle AI | AI 모델로 스캔한 PDF처럼 글자를 바로 읽을 수 없는 문서의 글자 인식(모든 플랜) |
+| DeepInfra, Inc. | AI 모델로 스캔한 PDF처럼 글자를 바로 읽을 수 없는 문서의 글자 인식(모든 플랜) |
 | Exa Labs, Inc. | 에이전트의 웹 검색 |
 | Neon, LLC(Databricks) | 데이터베이스 운영(계정 정보, 서류 파일, 대화 등 저장) |
 | Cloudflare, Inc. | API 서버 운영과 네트워크 보안, 올린 파일과 이미지 저장(R2), Code 세션 실행 환경과 저장소 사본 보관 |
@@ -182,13 +182,13 @@ Apple과 Google은 앱 내 결제와 로그인을 각자의 약관에 따라 직
 | --- | --- | --- | --- | --- |
 | OpenRouter, Inc.(privacy@openrouter.ai) | 미국 | 에이전트 요청, 대화와 첨부 자료, 서류와 프로필, 동의한 경우 지난 대화에서 찾은 부분 중 요청에 필요한 부분 | 요청을 AI 모델 제공사에 전달 | 요청을 전달하고 응답을 받을 때까지 |
 | Anthropic, PBC(privacy@anthropic.com) | 미국 | OpenRouter와 같음 | AI 모델로 요청 처리 | 응답을 만든 뒤 제공사 정책에 따른 기간 |
-| Together AI(privacy@together.ai), Fireworks.ai(privacy@fireworks.ai), Novita AI(support@novita.ai) | 미국 | OpenRouter와 같음 | AI 모델로 요청 처리 | 응답을 만든 뒤 제공사 정책에 따른 기간 |
+| Together AI(privacy@together.ai), Fireworks.ai(privacy@fireworks.ai) | 미국 | OpenRouter와 같음 | AI 모델로 요청 처리 | 응답을 만든 뒤 제공사 정책에 따른 기간 |
 | OpenAI, L.L.C.(privacy@openai.com) | 미국 | Code 세션의 요청, 저장소 코드와 첨부 | AI 모델로 Code 요청 처리 | 응답을 만든 뒤 제공사 정책에 따른 기간 |
-| DeepInfra, Inc.(privacy@deepinfra.com), Particle AI | 미국 | 스캔한 PDF처럼 글자를 바로 읽을 수 없는 문서의 페이지 이미지 | 글자 인식 | 응답을 만든 뒤 제공사 정책에 따른 기간 |
+| DeepInfra, Inc.(policy@deepinfra.com) | 미국 | 스캔한 PDF처럼 글자를 바로 읽을 수 없는 문서의 페이지 이미지 | 글자 인식 | 응답을 만든 뒤 제공사 정책에 따른 기간 |
 | Exa Labs, Inc.(privacy@exa.ai) | 미국 | 웹 검색어(이용자의 질문, 또는 공고의 회사 이름과 내용 일부) | 웹 검색 | Exa 정책에 따른 기간 |
 | Neon, LLC(privacy@databricks.com) | 싱가포르 | 1항의 모든 정보 | 데이터베이스 보관 | 6항의 보관 기간 |
 | Cloudflare, Inc.(privacyquestions@cloudflare.com) | 미국 등 Cloudflare 데이터센터가 있는 국가 | 요청 내용, IP 주소, 올린 파일과 이미지, Code 세션의 저장소 사본과 변경분 | API 서버 운영, 네트워크 보안 | 요청 기록은 최대 7일. 파일과 이미지는 6항의 보관 기간. Code 저장소 사본은 세션을 지울 때까지 |
-| Functional Software, Inc.(Sentry)(privacy@sentry.io) | 미국 | 서버 오류 내용, 요청 경로, 요청 식별값(요청 본문, 헤더, 쿠키, IP 주소는 보내지 않음) | 오류 분석 | 90일 |
+| Functional Software, Inc.(Sentry)(compliance@sentry.io) | 미국 | 서버 오류 내용, 요청 경로, 요청 식별값(요청 본문, 헤더, 쿠키, IP 주소는 보내지 않음) | 오류 분석 | 90일 |
 | Datadog, Inc.(privacy@datadoghq.com) | 미국 | 서버 요청 기록(경로, 상태, 처리 시간, 요청 식별값) | 성능과 장애 분석 | 30일 |
 | HOSTINGER PTE LTD(gdpr@hostinger.com) | 말레이시아 | 에이전트 작업에 필요한 정보, 휴대폰 번호와 인증 문자 내용(인증번호) | AI 처리 서버 운영, 인증 문자를 네이버클라우드로 전달 | 에이전트 작업에 필요한 정보는 작업이 끝난 날부터 30일. 휴대폰 번호와 인증 문자는 전달한 뒤 저장하지 않으며, 전달에 실패하면 일부를 가린 휴대폰 번호만 오류 기록에 남김 |
 | Stripe, Inc.(privacy@stripe.com) | 미국 | 예전에 Stripe로 한 결제의 고객 식별값과 구독 식별값, 결제 내역과 영수증, Stripe 결제창에서 입력한 이메일 주소와 결제 수단 정보 | 지난 결제 기록 보관(새 결제에는 쓰지 않음) | 거래한 날부터 5년(6항의 결제 기록 기간) |
@@ -261,4 +261,4 @@ Apple과 Google은 앱 내 결제와 로그인을 각자의 약관에 따라 직
 | 1.1 | 2026년 12월 20일 | Push Bot 앱(iOS)과 그 입장 조건(선착순, 초대, 대기명단), 에이전트 기억, 에이전트 대화 기억(선택 동의), 인증 문자 수탁자(네이버클라우드)와 문자 중계 서버를 넣고, Stripe를 지난 결제 기록 보관용으로 적음 |
 | 1.3 | 2027년 1월 20일 | OpenAI·DeepInfra·Sentry·Datadog·Cloudflare R2 수탁과 국외 이전을 더하고, 참고 데이터 제공을 선택 동의로 나누고, Push Bot 앱 오류 보고를 넣음 |
 
-2026년 12월 23일에 1.3의 7항과 8항에서 실제와 다른 설명을 바로잡았습니다. Together AI와 Fireworks.ai는 FREE 플랜뿐 아니라 모든 플랜에서 여러 자료를 읽고 기억과 대화 요약을 정리할 때도 쓰며, DeepInfra와 Particle AI는 모든 플랜에서 글자를 바로 읽을 수 없는 문서에 씁니다. 처리하는 업체와 국가는 바뀌지 않았습니다.
+2026년 12월 23일에 1.3의 7항과 8항에서 실제와 다른 설명을 바로잡았습니다. Together AI와 Fireworks.ai는 FREE 플랜뿐 아니라 모든 플랜에서 여러 자료를 읽고 기억과 대화 요약을 정리할 때도 쓰며, DeepInfra는 모든 플랜에서 글자를 바로 읽을 수 없는 문서에 씁니다. 지금 쓰지 않는 Novita AI와 Particle AI를 목록에서 뺐습니다. 처리하는 업체는 두 곳 줄었고, 새로 더한 업체나 국가는 없습니다.
