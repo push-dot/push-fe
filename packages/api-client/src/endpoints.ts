@@ -3,12 +3,12 @@ import { readEvents } from './sse'
 import { ApiError } from './errors'
 import { TERMINAL_STREAM_EVENTS } from './constants'
 import type {
-  AccessMode, AccountType, AiOptions, ApprovalResolution, ArchivedDocument, CompanyInvite, UpdateCompanyInput, ChatIntent, GenerateDocumentInput, JobAccepted, QueueJob, UploadedSource, AppNotification, CurrentNotice, ApplicantCounts, ApplicantDetail, ApplicantSummary, Application, ApplicationStage, BillingStatus,
-  CalendarEvent, Comment, CreateCalendarEventInput, GoogleIntegration, Company, CompanyBillingStatus, CompanyMember, TossBillingAuth, TossBillingConfirmInput, TossBillingConfirmResult, TossTopupConfirmInput, TossTopupConfirmResult, TossTopupOrder, CompanyPosting, Consent, Conversation, ConversationAttachment, CreatePostingInput,
+  AccessMode, AccountType, AiOptions, ApprovalResolution, ArchivedDocument, CompanyConsentInput, CompanyInvite, UpdateCompanyInput, ChatIntent, GenerateDocumentInput, JobAccepted, QueueJob, UploadedSource, AppNotification, CurrentNotice, ApplicantCounts, ApplicantDetail, ApplicantSummary, Application, ApplicationStage, BillingStatus,
+  CalendarEvent, Comment, CreateCalendarEventInput, GoogleIntegration, Company, CompanyBillingStatus, CompanyMember, TossBillingAuth, TossBillingConfirmInput, TossBillingConfirmResult, TossTopupConfirmInput, TossTopupConfirmResult, TossTopupOrder, CompanyPosting, Consent, ConsentPatch, Conversation, ConversationAttachment, CreatePostingInput,
   BlockedUser, BusinessInput, ConversationListItem, DataEnvelope, EmailSignupInput, EmployerPlan, EmployerStage, LedgerEntry, LinkKind, ListEnvelope, Me, Message, ConversationTurn,
   InvitePreview, Offer, MyPostsParams, OfferMessage, PageParams, CompanyVerification, Contact, ContactEmailSent, ContactPhoneResult, PhoneCodeSent, PhoneVerifyResult, Post, PostCategory, PostsListParams, ProfileDraft, Posting, PostingDetail, PostingFilters, Profile, ResumeDocument,
   ProfileChange, ProfileFilters, SearchTrending, Session, Settings, UserMemory, SignupTermsInput, Source, SourceItem, StreamEvent, Tone, UpdatePostingInput, UserLink, VerifyIapInput, VerifyIapResult,
-  WebNotification,
+  WebNotification, LegalStatus,
 } from './types'
 
 const bearer = (accessToken?: string) => (accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined)
@@ -16,6 +16,8 @@ const bearer = (accessToken?: string) => (accessToken ? { Authorization: `Bearer
 const unwrap = async <T>(p: Promise<DataEnvelope<T>>) => (await p).data
 
 export const createApi = (c: Client) => ({
+  legal: () => unwrap(c.get<DataEnvelope<LegalStatus>>('legal')),
+
   auth: {
     start: (provider: 'google' | 'github' | 'apple', query: { codeChallenge: string; redirectUri: string; accountType?: AccountType }) =>
       unwrap(c.get<DataEnvelope<{ authorizationUrl: string; state: string }>>(`auth/${provider}/start`, {
@@ -66,8 +68,10 @@ export const createApi = (c: Client) => ({
     get: (id: string) => unwrap(c.get<DataEnvelope<PostingDetail>>(`postings/${id}`)),
     bookmark: (id: string) => c.post<void>(`postings/${id}/bookmark`),
     unbookmark: (id: string) => c.delete<void>(`postings/${id}/bookmark`),
-    apply: (id: string, documentIds: string[], sourceIds: string[] = []) =>
-      unwrap(c.post<DataEnvelope<Application>>(`postings/${id}/apply`, { body: { documentIds, sourceIds } })),
+    apply: (id: string, documentIds: string[], sourceIds: string[] = [], companyConsent?: CompanyConsentInput) =>
+      unwrap(c.post<DataEnvelope<Application>>(`postings/${id}/apply`, {
+        body: companyConsent ? { documentIds, sourceIds, companyConsent } : { documentIds, sourceIds },
+      })),
     create: (body: CreatePostingInput) => unwrap(c.post<DataEnvelope<PostingDetail>>('postings', { body })),
     update: (id: string, body: UpdatePostingInput) => unwrap(c.patch<DataEnvelope<PostingDetail>>(`postings/${id}`, { body })),
     close: (id: string, expectedRevision: number) =>
@@ -204,6 +208,7 @@ export const createApi = (c: Client) => ({
     consents: (accessToken?: string) => unwrap(c.get<DataEnvelope<Consent>>('me/consents', { headers: bearer(accessToken) })),
     updateConsents: (referenceData: boolean) =>
       unwrap(c.put<DataEnvelope<Consent>>('me/consents', { body: { referenceData } })),
+    patchConsents: (patch: ConsentPatch) => unwrap(c.put<DataEnvelope<Consent>>('me/consents', { body: patch })),
     updateMarketing: (marketing: boolean) =>
       unwrap(c.put<DataEnvelope<Consent>>('me/consents/terms', { body: { marketing } })),
     updateTerms: (body: SignupTermsInput, accessToken?: string) =>
@@ -269,6 +274,7 @@ export const createApi = (c: Client) => ({
       unwrap(c.patch<DataEnvelope<Conversation>>(`conversations/${id}`, { body: { expectedRevision, title } })),
     archive: (id: string, expectedRevision: number) =>
       unwrap(c.post<DataEnvelope<Conversation>>(`conversations/${id}/archive`, { body: { expectedRevision } })),
+    delete: (id: string) => c.delete<void>(`conversations/${id}`),
     messages: (id: string, p: PageParams = {}) =>
       c.get<ListEnvelope<Message>>(`conversations/${id}/messages`, { query: p }),
     turns: (id: string, p: PageParams = {}) =>

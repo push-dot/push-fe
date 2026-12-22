@@ -253,6 +253,8 @@ export type ProfileDraft = {
 export type ApplicationStage =
   | 'DISCOVERED' | 'PREPARING' | 'READY' | 'APPLIED' | 'SCREENING'
   | 'INTERVIEW' | 'OFFER' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN'
+export type CompanyConsentInput = { agreed: true; version: string }
+
 export type Application = {
   id: string
   revision: number
@@ -263,6 +265,7 @@ export type Application = {
   appliedAt: string | null
   createdAt: string
   fitScore?: number | null
+  companyConsent?: { version: string; agreedAt: string } | null
 }
 
 export type Conversation = {
@@ -606,8 +609,30 @@ export type ConsentTerms = {
   privacyAt: string | null
   marketing: boolean
   marketingAt: string | null
+  /** The server's answer to "may this account go on without agreeing again?". Absent on older servers. */
+  termsValid?: boolean
 }
-export type Consent = { referenceData: boolean; updatedAt: string | null; terms?: ConsentTerms }
+export type LegalDocumentStatus = { version: string; effectiveOn: string; url: string }
+/** GET legal: the published version. `previous` is the version still in force until `effectiveOn`, else null. */
+export type LegalStatus = {
+  version: string
+  effectiveOn: string
+  documents: Record<'termsOfService' | 'privacyPolicy' | 'privacyConsent' | 'marketingConsent' | 'paidTerms', LegalDocumentStatus>
+  previous: { version: string; effectiveOn: string; termsOfServiceUrl: string; privacyPolicyUrl: string } | null
+}
+export type Consent = {
+  referenceData: boolean
+  updatedAt: string | null
+  terms?: ConsentTerms
+  aiTransfer?: { version: string | null; at: string | null }
+  /** `available` is true once the server takes the reference data consent on its own. Absent on older servers. */
+  referenceConsent?: { available: boolean; version: string | null; at: string | null; askAgain: boolean }
+}
+/** `referenceDataVersion` marks a free choice; without it the server reads `referenceData: true` as an older app's overseas notice. */
+export type ConsentPatch =
+  | { referenceData: true; referenceDataVersion: string }
+  | { referenceData: false }
+  | { aiTransfer: true; aiTransferVersion: string }
 export type SignupTermsInput = {
   age14: true
   serviceTerms: true
@@ -659,6 +684,8 @@ export type EmailSignupInput = {
   /** The 약관·개인정보처리방침 checkbox; push-be #240 requires true for every email signup. */
   agreeTerms?: boolean
   consentReference?: boolean
+  /** The version of the terms the form showed. */
+  termsVersion?: string
 }
 
 export type VerifyIapInput = {
