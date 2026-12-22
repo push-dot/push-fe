@@ -1,4 +1,4 @@
-import type { AccessMode, AiOptions, ChatIntent, LinkKind, StreamEvent as ConversationEvent } from './types'
+import type { AccessMode, AiOptions, ChatIntent, LinkKind, OriginalRemovedReason, StreamEvent as ConversationEvent } from './types'
 
 export type BotKind = 'push' | 'company'
 export type BotColor = 'teal' | 'sky' | 'blue' | 'violet' | 'pink' | 'red' | 'coral' | 'amber' | 'green' | 'brown' | 'gray'
@@ -162,6 +162,7 @@ export type Material =
       origin: 'UPLOAD' | 'AI'
       createdBy: BotRef | null
       updatedAt: string
+      originalRemovedReason?: OriginalRemovedReason | null
     }
   | { kind: 'document'; id: string; title: string; docKind: string; origin: 'UPLOAD' | 'AI'; createdBy: BotRef | null; updatedAt: string }
   | {

@@ -20,6 +20,9 @@ export class ApiError extends Error {
   }
 }
 
+export const isConsentRequired = (error: unknown): error is ApiError =>
+  error instanceof ApiError && error.status === 403 && error.code === 'CONSENT_REQUIRED'
+
 export class QueueBusyError extends ApiError {
   readonly retryAfterSec: number
 

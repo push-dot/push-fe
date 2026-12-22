@@ -47,6 +47,8 @@ export type Posting = {
   closedAt?: string | null
   /** Present for company members; older servers omit it. */
   status?: PostingStatus
+  /** A sample posting cannot receive applications. Missing means it is not a sample. */
+  isSample?: boolean
 }
 
 /** Member-only fields push-be adds to the company list and to create; get, update and close answer newApplicantCount 0 and createdBy null. */
@@ -230,9 +232,27 @@ export type ResumeDocument = {
 /** GET /documents?archived=1. archivedAt is updatedAt; purgeAt is 30 days later. */
 export type ArchivedDocument = ResumeDocument & { archivedAt: string; purgeAt: string }
 
-export type Source = { id: string; fileName: string; mimeType: string; size: number; sha256: string; status: string; createdAt?: string; kind?: string }
+export type OriginalRemovedReason = 'RESIDENT_NUMBER'
+
+export type Source = {
+  id: string
+  fileName: string
+  mimeType: string
+  size: number
+  sha256: string
+  status: string
+  createdAt?: string
+  kind?: string
+  /** Set when the server deleted the original file and kept only masked text. Missing means nothing was removed. */
+  originalRemovedReason?: OriginalRemovedReason | null
+  /** UNKNOWN means the server is still reading the file; any other value means the check is done. */
+  textQuality?: string | null
+}
 export type UploadedSource = Source & { jobId?: string }
-export type SourceItem = Pick<Source, 'id' | 'fileName' | 'mimeType' | 'size'> & {
+export type SourceItem = Pick<
+  Source,
+  'id' | 'fileName' | 'mimeType' | 'size' | 'originalRemovedReason' | 'textQuality'
+> & {
   pageCount: number | null
   createdAt: string | null
   origin: string
@@ -625,6 +645,8 @@ export type Consent = {
   updatedAt: string | null
   terms?: ConsentTerms
   aiTransfer?: { version: string | null; at: string | null }
+  /** The server's answer to whether this account may send data to AI providers. Absent on older servers. */
+  aiTransferValid?: boolean
   /** `available` is true once the server takes the reference data consent on its own. Absent on older servers. */
   referenceConsent?: { available: boolean; version: string | null; at: string | null; askAgain: boolean }
 }
@@ -633,6 +655,7 @@ export type ConsentPatch =
   | { referenceData: true; referenceDataVersion: string }
   | { referenceData: false }
   | { aiTransfer: true; aiTransferVersion: string }
+  | { aiTransfer: false }
 export type SignupTermsInput = {
   age14: true
   serviceTerms: true
