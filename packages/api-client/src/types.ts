@@ -607,7 +607,17 @@ export type ConsentTerms = {
   marketing: boolean
   marketingAt: string | null
 }
-export type Consent = { referenceData: boolean; updatedAt: string | null; terms?: ConsentTerms }
+export type Consent = {
+  referenceData: boolean
+  updatedAt: string | null
+  terms?: ConsentTerms
+  aiTransfer?: { version: string | null; at: string | null }
+}
+/** `referenceDataVersion` marks a free choice; without it the server reads `referenceData: true` as an older app's overseas notice. */
+export type ConsentPatch =
+  | { referenceData: true; referenceDataVersion: string }
+  | { referenceData: false }
+  | { aiTransfer: true; aiTransferVersion: string }
 export type SignupTermsInput = {
   age14: true
   serviceTerms: true
