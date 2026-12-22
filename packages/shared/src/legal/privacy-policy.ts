@@ -294,7 +294,7 @@ export const privacyPolicy = (operator: LegalOperator): LegalDocument => ({
           [LEGAL_PREVIOUS_VERSION, koreanDate(LEGAL_PREVIOUS_EFFECTIVE_DATE), 'Push Bot 앱(iOS)과 그 입장 조건(선착순, 초대, 대기명단), {agent} 기억, {agent} 대화 기억(선택 동의), 인증 문자 수탁자(네이버클라우드)와 문자 중계 서버를 넣고, Stripe를 지난 결제 기록 보관용으로 적음'],
           [LEGAL_VERSION, effectiveDateText(LEGAL_EFFECTIVE_DATE), 'OpenAI·DeepInfra·Sentry·Datadog·Cloudflare R2 수탁과 국외 이전을 더하고, 참고 데이터 제공을 선택 동의로 나누고, Push Bot 앱 오류 보고를 넣음'],
         ),
-        p('2026년 12월 23일에 1.3의 7항과 8항에서 실제와 다른 설명을 바로잡았습니다. Together AI와 Fireworks.ai는 FREE 플랜뿐 아니라 모든 플랜에서 여러 자료를 읽고 기억과 대화 요약을 정리할 때도 쓰며, DeepInfra는 모든 플랜에서 글자를 바로 읽을 수 없는 문서에 씁니다. 지금 쓰지 않는 Novita AI와 Particle AI를 목록에서 뺐습니다. 처리하는 업체는 두 곳 줄었고, 새로 더한 업체나 국가는 없습니다.'),
+        p('2026년 12월 23일에 1.3의 7항과 8항에서 실제와 다른 설명을 바로잡았습니다. Together AI와 Fireworks.ai는 FREE 플랜뿐 아니라 모든 플랜에서 여러 자료를 읽고 기억과 대화 요약을 정리할 때도 쓰며, DeepInfra는 모든 플랜에서 글자를 바로 읽을 수 없는 문서에 씁니다. 지금 쓰지 않는 Novita AI와 Particle AI를 목록에서 뺐습니다. 새로 더한 업체나 국가는 없습니다.'),
       ],
     },
   ],
