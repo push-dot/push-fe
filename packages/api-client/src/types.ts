@@ -625,6 +625,8 @@ export type Consent = {
   updatedAt: string | null
   terms?: ConsentTerms
   aiTransfer?: { version: string | null; at: string | null }
+  /** `available` is true once the server takes the reference data consent on its own. Absent on older servers. */
+  referenceConsent?: { available: boolean; version: string | null; at: string | null; askAgain: boolean }
 }
 /** `referenceDataVersion` marks a free choice; without it the server reads `referenceData: true` as an older app's overseas notice. */
 export type ConsentPatch =
