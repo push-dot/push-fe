@@ -282,7 +282,7 @@ describe('legal documents', () => {
     expect(policy).toContain('올린 파일과 서비스에서 만든 서류를 지우고')
     expect(policy).toContain('글과 댓글을 지우는 일처럼')
     const consent = text(LEGAL_DOCUMENTS.privacyConsent)
-    expect(consent).toContain('| 기업 이메일 가입 | 이메일 주소, 비밀번호(되돌릴 수 없게 암호화해 저장), 이름, 가입하는 사람의 휴대폰 번호와 인증한 시각, 사업자 정보(사업자등록번호, 개업일자, 대표자 이름, 상호), 약관 동의 기록 |')
+    expect(consent).toContain('| 기업 이메일 가입 | 이메일 주소, 비밀번호(되돌릴 수 없게 암호화해 저장), 이름, 약관 동의 기록, 가입하는 사람의 휴대폰 번호와 인증한 시각, 사업자 정보(사업자등록번호, 개업일자, 대표자 이름, 상호) |')
     expect(policy).not.toMatch(/"회사"|회사(는|가|의) /)
     expect(consent).not.toMatch(/"회사"|회사(는|가|의) /)
   })
