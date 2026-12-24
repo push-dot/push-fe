@@ -23,11 +23,21 @@ export const LEGAL_OPERATOR: LegalOperator = {
 }
 
 export const koreanDate = (iso: string) => {
-  const [year, month, day] = iso.split('-').map(Number)
+  const [year = 0, month = 1, day = 1] = iso.split('-').map(Number)
   return `${year}년 ${month}월 ${day}일`
 }
 
 export const effectiveDateText = (iso: string | null) => (iso ? koreanDate(iso) : '공개한 날')
+
+const shiftDays = (iso: string, days: number) => new Date(Date.parse(iso) + days * 86_400_000).toISOString().slice(0, 10)
+
+export const publicationDateText = (iso: string) => koreanDate(shiftDays(iso, -30))
+
+export const LEGAL_CORRECTED_ON = '2026-12-25'
+
+export const correctionDates = (correctedOn: string) => ({ published: koreanDate(correctedOn), applied: koreanDate(shiftDays(correctedOn, 30)) })
+
+export const effectiveDateText14 = (iso: string | null) => (iso ? koreanDate(iso) : '공개하고 30일 뒤')
 
 export const businessLines = (operator: LegalOperator): readonly string[] =>
   operator.kind === 'business'

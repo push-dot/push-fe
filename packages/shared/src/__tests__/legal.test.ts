@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LEGAL_DOCUMENTS, LEGAL_EFFECTIVE_DATE, LEGAL_OPERATOR, LEGAL_VERSION, effectiveDateText, legalDocuments, legalEffectiveLabel, legalMarkdown, type LegalDocument, type LegalDocumentKey, type LegalOperator } from '../index'
+import { LEGAL_CORRECTED_ON, correctionDates } from '../legal/operator'
 
 const BUSINESS: LegalOperator = {
   kind: 'business',
@@ -112,7 +113,7 @@ describe('legal documents', () => {
       const policy = text(documents.privacyPolicy)
       expect(policy).not.toContain('솔라피')
       expect(policy).toContain('| 네이버클라우드 주식회사 | 휴대폰 인증번호 문자 발송 |')
-      expect(policy).toMatch(/\| 말레이시아 \| [^|]*휴대폰 번호와 인증 문자 내용\(인증번호\) \|/)
+      expect(policy).toMatch(/\| 말레이시아 \| [^|]*휴대폰 번호와 인증 문자 내용\(인증번호\), AI 처리 서버의 운영 기록\([^|]*\) \|/)
       for (const row of ['기억 |', '| Push Bot 입장 |', '| Push Bot 입장과 초대 기록 |']) expect(policy).toContain(row)
       const terms = text(documents.termsOfService)
       expect(terms).not.toContain('휴대폰 번호로만 로그인')
@@ -137,7 +138,7 @@ describe('legal documents', () => {
     for (const documents of SURFACES) {
       for (const document of Object.values(documents)) expect(text(document)).not.toContain('예약')
       const policy = text(documents.privacyPolicy)
-      expect(policy).toMatch(/\| (에이전트|Bot) 기억 \| 이용자가 지울 때까지\. 탈퇴하면 30일 뒤 지움 \| 이용자의 선택 \|/)
+      expect(policy).toMatch(/\| (에이전트|Bot) 기억 \| 이용자가 지울 때까지\. 지운 기억을 다시 저장하지 않으려고 원문을 되돌릴 수 없게 바꾼 값만 30일 동안 남김\. 탈퇴하면 30일 뒤 지움 \| 이용자의 선택 \|/)
       expect(policy).toContain('기억한 내용을 반영한 답변, 동의한 경우 지난 대화를 찾아 답변 품질을 높이는 데 반영')
       expect(text(documents.privacyConsent)).toMatch(/\| 기능을 쓸 때 \| 허브 프로필, 서류, (에이전트|Bot) 대화와 기억, Push Bot 입장과 초대 기록/)
     }
@@ -281,7 +282,7 @@ describe('legal documents', () => {
     expect(policy).toContain('올린 파일과 서비스에서 만든 서류를 지우고')
     expect(policy).toContain('글과 댓글을 지우는 일처럼')
     const consent = text(LEGAL_DOCUMENTS.privacyConsent)
-    expect(consent).toContain('| 기업 이메일 가입 | 이메일 주소, 비밀번호(되돌릴 수 없게 암호화해 저장), 이름, 약관 동의 기록 |')
+    expect(consent).toContain('| 기업 이메일 가입 | 이메일 주소, 비밀번호(되돌릴 수 없게 암호화해 저장), 이름, 가입하는 사람의 휴대폰 번호와 인증한 시각, 사업자 정보(사업자등록번호, 개업일자, 대표자 이름, 상호), 약관 동의 기록 |')
     expect(policy).not.toMatch(/"회사"|회사(는|가|의) /)
     expect(consent).not.toMatch(/"회사"|회사(는|가|의) /)
   })
@@ -297,6 +298,27 @@ describe('legal documents', () => {
     expect(named('{agent} 대화{을/를}')).toThrow('{을/를}')
     expect(named('{agent}{을/룰}')).toThrow('{agent}{을/룰}')
     expect(named('{agent}{이/가}')).not.toThrow()
+  })
+
+  it('keeps DeepInfra out of the 1.3 body, outside the change history and comparison tables', () => {
+    for (const documents of SURFACES) {
+      for (const document of Object.values(documents)) {
+        const history = ['15. 처리방침의 변경', '부칙']
+        const body = { ...document, articles: document.articles.filter(({ heading }) => !history.includes(heading)) }
+        expect(text(body)).not.toContain('DeepInfra')
+      }
+    }
+  })
+
+  it('applies the correction 30 days after the day it is published', () => {
+    expect(correctionDates('2027-01-10')).toEqual({ published: '2027년 1월 10일', applied: '2027년 2월 9일' })
+    const { published, applied } = correctionDates(LEGAL_CORRECTED_ON)
+    for (const documents of SURFACES) {
+      for (const key of ['privacyPolicy', 'termsOfService'] as const) {
+        expect(text(documents[key])).toContain(`${published}에 1.3의`)
+        expect(text(documents[key])).toContain(`이미 가입한 이용자에게는 ${applied}부터 적용합니다.`)
+      }
+    }
   })
 
   it('keeps every table row as wide as its header', () => {
