@@ -284,9 +284,7 @@ describe('createBotApi streams', () => {
 describe('bot contract types', () => {
   it('leaves no fact of a bot optional', () => {
     expectTypeOf<Required<BotContract.Bot>>().toEqualTypeOf<BotContract.Bot>()
-    // @ts-expect-error a working bot has a sentence
-    const working: BotContract.BotActivity = { phase: 'working', since: '2026-11-12T09:49:00Z' }
-    void working
+    expectTypeOf<{ phase: 'working'; since: string }>().not.toExtend<BotContract.BotActivity>()
   })
 
   it('gives each status phase its own facts', () => {
@@ -315,18 +313,14 @@ describe('bot contract types', () => {
       | 'match_posting' | 'fit' | 'gaps' | 'experience' | 'boost' | 'find_postings' | 'deadline_postings'
       | 'applications' | 'calendar' | 'hub_profile' | 'offer_reply' | 'coffee_chat' | 'career_post'
     >()
-    // @ts-expect-error an employer intent is not a bot intent
-    const body: BotContract.SendBody = { text: 'x', intent: 'review' }
-    void body
+    expectTypeOf<{ text: string; intent: 'review' }>().not.toExtend<BotContract.SendBody>()
   })
 
   it('marks LinkedIn from the host, never as a link kind', () => {
     type Link = Extract<BotContract.Material, { kind: 'link' }>
     expectTypeOf<Link['host']>().toBeString()
     expectTypeOf<Link['linkKind']>().toEqualTypeOf<LinkKind>()
-    // @ts-expect-error LinkedIn is not a kind a link is stored or listed with
-    const kind: Link['linkKind'] = 'linkedin'
-    void kind
+    expectTypeOf<'linkedin'>().not.toExtend<Link['linkKind']>()
   })
 
   it('adds the bot target and an optional refill date to the existing types', () => {
