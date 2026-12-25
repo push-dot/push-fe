@@ -13,6 +13,7 @@ import {
   PARSE_ERROR,
   REQUEST_TIMEOUT_DISABLED,
   REQUEST_TIMEOUT_MS,
+  UPLOAD_TIMEOUT_MS,
   RETRY_LIMIT,
   TIMEOUT_ERROR,
   UNSAFE_PATH_CHARACTER,
@@ -105,7 +106,7 @@ export const createClient = (config: ClientConfig) => {
         json: options.form || options.body === undefined ? undefined : options.body,
         body: options.form,
         signal: options.signal,
-        timeout: new Headers(headers).get('Accept')?.includes(EVENT_STREAM_ACCEPT) ? REQUEST_TIMEOUT_DISABLED : REQUEST_TIMEOUT_MS,
+        timeout: new Headers(headers).get('Accept')?.includes(EVENT_STREAM_ACCEPT) ? REQUEST_TIMEOUT_DISABLED : options.form ? UPLOAD_TIMEOUT_MS : REQUEST_TIMEOUT_MS,
         context: { ownToken: new Headers(options.headers).has('Authorization') },
       })
     } catch (error) {
