@@ -224,6 +224,8 @@ export const createApi = (c: Client) => ({
     comments: (id: string, p: PageParams = {}) => c.get<ListEnvelope<Comment>>(`posts/${id}/comments`, { query: p }),
     comment: (id: string, body: string, parentId?: string) =>
       unwrap(c.post<DataEnvelope<Comment>>(`posts/${id}/comments`, { body: { body, parentId } })),
+    delete: (id: string) => c.delete<void>(`posts/${id}`),
+    deleteComment: (id: string, commentId: string) => c.delete<void>(`posts/${id}/comments/${commentId}`),
     save: (id: string) => c.post<void>(`posts/${id}/save`),
     unsave: (id: string) => c.delete<void>(`posts/${id}/save`),
   },
