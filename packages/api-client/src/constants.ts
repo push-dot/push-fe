@@ -12,6 +12,8 @@ export const HTTP_UNAUTHORIZED = 401
 
 export const REQUEST_TIMEOUT_MS = 30_000
 
+export const UPLOAD_TIMEOUT_MS = 120_000
+
 // Only a stream (SSE) may stay open without limit.
 export const REQUEST_TIMEOUT_DISABLED = false
 

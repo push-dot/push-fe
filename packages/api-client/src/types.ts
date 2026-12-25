@@ -167,7 +167,7 @@ export type Post = {
   saved?: boolean
   createdAt: string
 }
-export type Comment = { id: string; author: SocialAuthor; body: string; parentId?: string | null; createdAt: string }
+export type Comment = { id: string; author: SocialAuthor; body: string; parentId?: string | null; createdAt: string; deleted?: boolean }
 
 export type LinkKind = 'job' | 'github' | 'portfolio' | 'blog' | 'other'
 export type UserLink = {
