@@ -24,6 +24,13 @@ describe('labels', () => {
     ])
     expect(workConditionLines(['주 5일'])).toEqual(['주 5일'])
     expect(workConditionLines(null)).toEqual([])
+    expect(workConditionLines({ hours: '주 40시간', remote: '하이브리드', salary: '면접 후 결정', internMonths: 6 })).toEqual([
+      '근무 시간 · 주 40시간',
+      '근무 방식 · 하이브리드',
+      '급여 · 면접 후 결정',
+      '인턴 기간 · 6개월',
+    ])
+    expect(workConditionLines({ remote: false, perk: '식대', flag: true })).toEqual(['원격 근무 · 불가', '식대'])
   })
 
   it('resolves server-relative image paths against the API origin', () => {
