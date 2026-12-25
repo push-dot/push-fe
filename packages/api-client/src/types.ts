@@ -189,7 +189,7 @@ export type AppNotification = {
   type: NotificationType
   title: string
   body: string
-  target: { kind: 'posting' | 'offer' | 'post' | 'conversation' | 'calendar' | 'activity' | 'bot' | 'notice'; id: string; url?: string; effectiveOn?: string }
+  target: { kind: 'posting' | 'offer' | 'post' | 'conversation' | 'calendar' | 'activity' | 'bot' | 'notice' | 'job' | 'document'; id: string; url?: string; effectiveOn?: string }
   readAt: string | null
   createdAt: string
 }
