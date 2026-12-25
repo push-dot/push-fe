@@ -105,6 +105,8 @@ export type Profile = {
   updatedAt: string
   following?: boolean
   offered?: boolean
+  /** Either side blocked the other: no offer can be sent. */
+  blocked?: boolean
 }
 
 /** A profile change a Bot run applied at once: the fields it moved and whether it was put back (GET me/profile/changes/{id}). */
@@ -212,11 +214,11 @@ export type Settings = {
   hideFromCurrentCompany: boolean
   contactVisibility: 'everyone' | 'followers' | 'accepted' | 'private'
   defaultTone: Tone
-  chatRetentionDays: number | null
+  chatRetentionDays?: number | null
   allowAiReadMyFiles: boolean
   aiAccessMode: AccessMode
-  defaultEffort: AiOptions['effort']
-  confirmBeforeEdit: boolean
+  defaultEffort?: AiOptions['effort']
+  confirmBeforeEdit?: boolean
 }
 
 export type ResumeDocument = {
