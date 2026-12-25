@@ -1,0 +1,17 @@
+{
+  "generated": [
+    "packages/design-system/src/icons.ts",
+    "packages/design-system/src/tokens.ts"
+  ],
+  "exceptions": [],
+  "numbers": {
+    "files_over_500": 1,
+    "files_over_1000": 0,
+    "lines_over_500": 259,
+    "todo": 0,
+    "lint_off": 0,
+    "any": 0,
+    "test_skipped": 0,
+    "silent_catch": 0
+  }
+}

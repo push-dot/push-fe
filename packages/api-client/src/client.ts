@@ -139,6 +139,8 @@ const queueBusy = (body: ApiErrorBody, response: Response) => {
   return new QueueBusyError(body.message, Number.isFinite(seconds) && seconds > 0 ? seconds : DEFAULT_RETRY_AFTER_SEC, body.details)
 }
 
+const httpError = (response: Response) => new ApiError(response.statusText || 'request failed', 'HTTP_ERROR', response.status)
+
 const toApiError = async (error: unknown): Promise<ApiError> => {
   if (error instanceof ApiError) return error
   if (error instanceof HTTPError) {
@@ -147,8 +149,9 @@ const toApiError = async (error: unknown): Promise<ApiError> => {
       if (body.error?.code === QUEUE_BUSY) return queueBusy(body.error, error.response)
       if (body.error) return new ApiError(body.error.message, body.error.code, error.response.status, body.error.details, body.error.userMessage)
     } catch {
+      return httpError(error.response)
     }
-    return new ApiError(error.response.statusText || 'request failed', 'HTTP_ERROR', error.response.status)
+    return httpError(error.response)
   }
   if (error instanceof TimeoutError) return new ApiError('request timed out', TIMEOUT_ERROR, 0)
   if (error instanceof Error && error.name === 'AbortError') return new ApiError('aborted', 'ABORTED', 0)
