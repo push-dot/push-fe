@@ -1,13 +1,24 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { brandColor, fileSize, monthDay, registerBrandColors } from '../index'
+import { BOARD_PALETTE } from '../brand-of'
 import { registerMockBrandColors } from '../mock-brand'
+
+const luminance = (hex: string) =>
+  [1, 3, 5]
+    .map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
+    .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index]!, 0)
 
 describe('brandColor', () => {
   it('picks the same board palette colour for the same key', () => {
-    expect(brandColor('핀다')).toBe('#0C8599')
+    expect(brandColor('핀다')).toBe('#0C8296')
     expect(brandColor('u-42')).toBe(brandColor('u-42'))
-    expect(brandColor('Push')).toBe('#D3460F')
+    expect(brandColor('Push')).toBe('#BC3E0D')
+  })
+
+  it.each(BOARD_PALETTE)('keeps white text on %s readable at 4.5:1 or more', (color) => {
+    expect(1.05 / (luminance(color) + 0.05)).toBeGreaterThanOrEqual(4.5)
   })
 
   it('lets a registered colour win over the pick for that exact key only', () => {

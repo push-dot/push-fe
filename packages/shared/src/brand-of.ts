@@ -1,6 +1,6 @@
-const BOARD_PALETTE = [
-  '#1F3A8A', '#862E9C', '#343A40', '#2A873D', '#E67700', '#C2255C', '#364FC7', '#1864AB',
-  '#0C8599', '#5F3DC4', '#495057', '#D3460F', '#3B5BDB', '#E8590C', '#2F9E44',
+export const BOARD_PALETTE = [
+  '#1F3A8A', '#862E9C', '#343A40', '#247334', '#B75F00', '#C2255C', '#364FC7', '#1864AB',
+  '#0C8296', '#5F3DC4', '#495057', '#BC3E0D', '#3B5BDB', '#CC4E0B', '#28873A',
 ]
 
 const overrides = new Map<string, string>()
