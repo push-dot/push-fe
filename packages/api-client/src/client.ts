@@ -144,7 +144,7 @@ const toApiError = async (error: unknown): Promise<ApiError> => {
     try {
       const body = (await error.response.clone().json()) as { error?: ApiErrorBody }
       if (body.error?.code === QUEUE_BUSY) return queueBusy(body.error, error.response)
-      if (body.error) return new ApiError(body.error.message, body.error.code, error.response.status, body.error.details)
+      if (body.error) return new ApiError(body.error.message, body.error.code, error.response.status, body.error.details, body.error.userMessage)
     } catch {
     }
     return new ApiError(error.response.statusText || 'request failed', 'HTTP_ERROR', error.response.status)

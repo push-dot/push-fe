@@ -1,6 +1,7 @@
 export type ApiErrorBody = {
   code: string
   message: string
+  userMessage?: string
   requestId?: string
   /** reason is an ApiErrorReason when the route sets one, including REFERENCED_BY_EVIDENCE and EXPIRED. */
   details?: Record<string, unknown> | null
@@ -10,13 +11,16 @@ export class ApiError extends Error {
   readonly code: string
   readonly status: number
   readonly details?: Record<string, unknown> | null
+  /** The server's sentence for a person, in the request's language. */
+  readonly userMessage?: string
 
-  constructor(message: string, code: string, status: number, details?: Record<string, unknown> | null) {
+  constructor(message: string, code: string, status: number, details?: Record<string, unknown> | null, userMessage?: string) {
     super(message)
     this.name = 'ApiError'
     this.code = code
     this.status = status
     this.details = details
+    this.userMessage = userMessage
   }
 }
 
