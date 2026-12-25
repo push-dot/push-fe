@@ -137,7 +137,7 @@
         "name": "red",
         "value": {
           "light": "#E5484D",
-          "dark": "#FF6B6F"
+          "dark": "#FF7275"
         },
         "usage": "Errors, D-day under 3 days, destructive actions, notification badges."
       },

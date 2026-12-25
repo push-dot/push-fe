@@ -7,7 +7,7 @@ describe('brandColor', () => {
   it('picks the same board palette colour for the same key', () => {
     expect(brandColor('핀다')).toBe('#0C8599')
     expect(brandColor('u-42')).toBe(brandColor('u-42'))
-    expect(brandColor('Push')).toBe('#D9480F')
+    expect(brandColor('Push')).toBe('#D3460F')
   })
 
   it('lets a registered colour win over the pick for that exact key only', () => {

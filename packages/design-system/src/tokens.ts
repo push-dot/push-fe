@@ -59,7 +59,7 @@ export const colors = {
     acText: '#A69CFF',
     green: '#3CCB7F',
     greenSoft: 'rgba(60,203,127,.14)',
-    red: '#FF6B6F',
+    red: '#FF7275',
     redSoft: 'rgba(255,107,111,.14)',
     orange: '#FF9A3D',
     orangeSoft: 'rgba(255,154,61,.14)',
