@@ -3,6 +3,8 @@ packages:
   - 'packages/*'
 allowBuilds:
   esbuild: true
+  # The postinstall only replaces the launcher with the native binary; wrangler works without it.
+  workerd: false
   unrs-resolver: true
 patchedDependencies:
   expo-router@58.0.24: patches/expo-router@58.0.24.patch
