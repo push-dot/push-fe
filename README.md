@@ -34,6 +34,8 @@ pnpm --filter @push/fo-mobile start # Expo 개발 서버
 pnpm test
 ```
 
+`python3 scripts/health.py`를 실행하면 긴 파일, 꺼 둔 검사, 조용히 넘어가는 오류 수가 `health.json`보다 늘었는지 확인할 수 있어요.
+
 이미 받은 저장소는 `git submodule update --init`을 한 번 실행해요. 앱별 환경 변수와 빌드 명령은 각 앱 저장소의 README에 있어요.
 
 ## 구조
