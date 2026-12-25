@@ -60,3 +60,12 @@ export const POST_CATEGORIES: { key: PostCategory | null; label: string }[] = [
   { key: 'coffeechat', label: '커피챗' },
   { key: 'marketing', label: '마케팅·광고' },
 ]
+
+export const WORK_CONDITION_LABELS: Record<string, string | undefined> = {
+  hours: '근무 시간',
+  remote: '근무 방식',
+  salary: '급여',
+  internMonths: '인턴 기간',
+}
+
+export const WORK_CONDITION_REMOTE_FLAG = '원격 근무'
