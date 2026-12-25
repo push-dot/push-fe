@@ -1,5 +1,6 @@
 import { ol, p, table, ul } from './blocks'
-import { LEGAL_CORRECTED_ON, LEGAL_EFFECTIVE_DATE, LEGAL_FIRST_EFFECTIVE_DATE, LEGAL_FIRST_VERSION, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, correctionDates, effectiveDateText, koreanDate, privacyOfficerBlocks } from './operator'
+import { LEGAL_CORRECTED_ON, LEGAL_EFFECTIVE_DATE, LEGAL_FIRST_EFFECTIVE_DATE, LEGAL_FIRST_VERSION, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, correctionDates, effectiveDateText, koreanDate } from './operator'
+import { privacyOfficerBlocks } from './operator-blocks'
 import type { LegalDocument, LegalOperator } from './types'
 
 const CORRECTION = correctionDates(LEGAL_CORRECTED_ON)

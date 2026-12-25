@@ -1,5 +1,6 @@
 import { ol, p, table, ul } from '../blocks'
-import { effectiveDateText14, koreanDate, operatorBlocks, publicationDateText } from '../operator'
+import { effectiveDateText14, koreanDate, publicationDateText } from '../operator'
+import { operatorBlocks } from '../operator-blocks'
 import type { LegalDocument, LegalOperator } from '../types'
 
 export const termsOfService = (operator: LegalOperator, effectiveDate: string | null): LegalDocument => ({

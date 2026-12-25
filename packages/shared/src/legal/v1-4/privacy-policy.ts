@@ -1,5 +1,6 @@
 import { ol, p, table, ul } from '../blocks'
-import { LEGAL_CORRECTED_ON, correctionDates, effectiveDateText14, koreanDate, privacyOfficerBlocks, publicationDateText } from '../operator'
+import { LEGAL_CORRECTED_ON, correctionDates, effectiveDateText14, koreanDate, publicationDateText } from '../operator'
+import { privacyOfficerBlocks } from '../operator-blocks'
 import type { LegalDocument, LegalOperator } from '../types'
 
 export const privacyPolicy = (operator: LegalOperator, effectiveDate: string | null): LegalDocument => ({
