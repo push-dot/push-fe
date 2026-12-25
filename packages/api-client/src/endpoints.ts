@@ -153,7 +153,8 @@ export const createApi = (c: Client) => ({
       unwrap(c.patch<DataEnvelope<CompanyVerification>>('me/company-verification', { body: { showBadge } })),
     deleteAccount: (body?: { appleAuthorizationCode?: string }) => c.delete<void>('me', body ? { body } : undefined),
     profile: () => unwrap(c.get<DataEnvelope<Profile>>('me/profile')),
-    updateProfile: (patch: Partial<Profile> & { avatarKey?: string }) =>
+    /** expectedUpdatedAt is the updatedAt string as read; a newer profile answers 409 PROFILE_CHANGED. */
+    updateProfile: (patch: Partial<Profile> & { avatarKey?: string; expectedUpdatedAt?: string | null }) =>
       unwrap(c.patch<DataEnvelope<Profile>>('me/profile', { body: patch })),
     /** The changeId of an update_my_profile tool line; 404 when it is not the caller's. */
     profileChange: (id: string) => unwrap(c.get<DataEnvelope<ProfileChange>>(`me/profile/changes/${id}`)),
