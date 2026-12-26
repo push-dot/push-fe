@@ -1,5 +1,5 @@
 import { ol, p, table, ul } from './blocks'
-import { LEGAL_CORRECTED_ON, LEGAL_EFFECTIVE_DATE, LEGAL_FIRST_EFFECTIVE_DATE, LEGAL_FIRST_VERSION, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, correctionDates, effectiveDateText, koreanDate } from './operator'
+import { LEGAL_CORRECTED_ON, LEGAL_DOCUMENT_READING_NOTED_ON, LEGAL_EFFECTIVE_DATE, LEGAL_FIRST_EFFECTIVE_DATE, LEGAL_FIRST_VERSION, LEGAL_PREVIOUS_EFFECTIVE_DATE, LEGAL_PREVIOUS_VERSION, LEGAL_VERSION, correctionDates, effectiveDateText, koreanDate } from './operator'
 import { privacyOfficerBlocks } from './operator-blocks'
 import type { LegalDocument, LegalOperator } from './types'
 
@@ -192,7 +192,7 @@ export const privacyPolicy = (operator: LegalOperator): LegalDocument => ({
           ['Exa Labs, Inc.', '{agent}의 웹 검색'],
           ['Neon, LLC(Databricks)', '데이터베이스 운영(계정 정보, 서류 파일, 대화 등 저장)'],
           ['Cloudflare, Inc.', 'API 서버 운영과 네트워크 보안, 올린 파일과 이미지 저장(R2), Code 세션 실행 환경과 저장소 사본 보관'],
-          ['HOSTINGER PTE LTD', 'AI 처리 서버와 인증 문자 중계 서버 운영'],
+          ['HOSTINGER PTE LTD', 'AI 처리 서버와 인증 문자 중계 서버 운영, 올린 서류의 글자 읽기와 주민등록번호 확인'],
           ['Functional Software, Inc.(Sentry)', '서버 오류 기록 수집과 분석'],
           ['Datadog, Inc.', '서버 요청 기록과 성능 기록 수집(지금은 보내지 않음)'],
           ['토스페이먼츠 주식회사', '기업 이용자의 카드 결제 처리'],
@@ -219,7 +219,7 @@ export const privacyPolicy = (operator: LegalOperator): LegalDocument => ({
           ['Cloudflare, Inc.(privacyquestions@cloudflare.com)', '미국 등 Cloudflare 데이터센터가 있는 국가', '요청 내용, IP 주소, 올린 파일과 이미지, Code 세션의 저장소 사본과 변경분', 'API 서버 운영, 네트워크 보안', '요청 기록은 최대 7일. 파일과 이미지는 6항의 보관 기간. Code 저장소 사본은 세션을 지울 때까지'],
           ['Functional Software, Inc.(Sentry)(compliance@sentry.io)', '미국', '서버 오류 내용, 요청 경로, 요청 식별값(요청 본문, 헤더, 쿠키, IP 주소는 보내지 않음)', '오류 분석', '최대 90일'],
           ['Datadog, Inc.(privacy@datadoghq.com)', '미국', '서버 요청 기록(경로, 상태, 처리 시간, 요청 식별값)', '성능과 장애 분석', '지금은 보내지 않음. 2026년 12월 23일까지 보낸 기록은 로그 15일, 요청 추적 최대 30일'],
-          ['HOSTINGER PTE LTD(gdpr@hostinger.com)', '말레이시아', '{agent} 작업에 필요한 정보, 휴대폰 번호와 인증 문자 내용(인증번호), AI 처리 서버의 운영 기록(회원 번호, 대화와 작업 번호, 요청 주소의 경로, 일부를 가린 휴대폰 번호, 오류 내용)', 'AI 처리 서버 운영, 인증 문자를 네이버클라우드로 전달', '{agent} 작업에 필요한 정보는 작업이 끝난 날부터 30일. 휴대폰 번호와 인증 문자는 전달한 뒤 저장하지 않으며, 전달에 실패하면 일부를 가린 휴대폰 번호만 운영 기록에 남김. 운영 기록은 최대 14일'],
+          ['HOSTINGER PTE LTD(gdpr@hostinger.com)', '말레이시아', '{agent} 작업에 필요한 정보, 올린 서류(PDF, DOCX)와 그 글자, 휴대폰 번호와 인증 문자 내용(인증번호), AI 처리 서버의 운영 기록(회원 번호, 대화와 작업 번호, 요청 주소의 경로, 일부를 가린 휴대폰 번호, 오류 내용)', 'AI 처리 서버 운영, 인증 문자를 네이버클라우드로 전달, 올린 서류의 글자 읽기와 주민등록번호 확인', '{agent} 작업에 필요한 정보는 작업이 끝난 날부터 30일. 휴대폰 번호와 인증 문자는 전달한 뒤 저장하지 않으며, 전달에 실패하면 일부를 가린 휴대폰 번호만 운영 기록에 남김. 운영 기록은 최대 14일. 올린 서류: 파일은 저장하지 않고 글자를 읽는 동안만 메모리에 두며, 읽기가 끝나거나 실패하면 지움'],
           ['Stripe, Inc.(privacy@stripe.com)', '미국', '예전에 Stripe로 한 결제의 고객 식별값과 구독 식별값, 결제 내역과 영수증, Stripe 결제창에서 입력한 이메일 주소와 결제 수단 정보', '지난 결제 기록 보관(새 결제에는 쓰지 않음)', '거래한 날부터 5년(6항의 결제 기록 기간)'],
           ['Plus Five Five, Inc.(Resend)(privacy@resend.com)', '미국', '이메일 주소, 이메일 내용', '이메일 발송', '발송 기록은 Resend 정책에 따른 기간'],
           ['650 Industries, Inc.(Expo)(expo.dev/contact)', '미국', '푸시 알림 토큰, 알림 제목과 내용, 앱 진단 정보(1항)', '앱 푸시 알림 발송, 앱 오류와 성능 진단', '알림을 보낼 때까지. 앱 진단 정보는 3개월'],
@@ -333,6 +333,14 @@ export const privacyPolicy = (operator: LegalOperator): LegalDocument => ({
           ['5항', '승인하면 {agent}{이/가} 지원할 수 있다고 적음', '{agent}{은/는} 대신 지원하지 않음'],
           ['6항', '{agent} 기억: 이용자가 지울 때까지. 탈퇴하면 30일 뒤 지움', '지운 기억을 다시 저장하지 않으려고 원문을 되돌릴 수 없게 바꾼 값만 30일 동안 남김'],
           ['1항, 6항, 8항', 'Sentry 보관 기간: 90일', '최대 90일'],
+        ),
+        p(`${koreanDate(LEGAL_DOCUMENT_READING_NOTED_ON)}에 7항과 8항에서 빠진 설명을 더했습니다. 새로 더한 업체나 국가는 없습니다.`),
+        table(
+          ['항', '바로잡기 전', '바로잡은 뒤'],
+          ['7항', 'HOSTINGER PTE LTD: AI 처리 서버와 인증 문자 중계 서버 운영', 'HOSTINGER PTE LTD: AI 처리 서버와 인증 문자 중계 서버 운영, 올린 서류의 글자 읽기와 주민등록번호 확인'],
+          ['8항', 'HOSTINGER PTE LTD 이전 항목: {agent} 작업에 필요한 정보, 휴대폰 번호와 인증 문자 내용(인증번호), AI 처리 서버의 운영 기록(회원 번호, 대화와 작업 번호, 요청 주소의 경로, 일부를 가린 휴대폰 번호, 오류 내용)', '올린 서류(PDF, DOCX)와 그 글자를 더함'],
+          ['8항', 'HOSTINGER PTE LTD 목적: AI 처리 서버 운영, 인증 문자를 네이버클라우드로 전달', '올린 서류의 글자 읽기와 주민등록번호 확인을 더함'],
+          ['8항', 'HOSTINGER PTE LTD 보유 기간: {agent} 작업에 필요한 정보는 작업이 끝난 날부터 30일. 휴대폰 번호와 인증 문자는 전달한 뒤 저장하지 않으며, 전달에 실패하면 일부를 가린 휴대폰 번호만 운영 기록에 남김. 운영 기록은 최대 14일', '올린 서류: 파일은 저장하지 않고 글자를 읽는 동안만 메모리에 두며, 읽기가 끝나거나 실패하면 지움을 더함'],
         ),
       ],
     },
