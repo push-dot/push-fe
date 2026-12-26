@@ -35,6 +35,9 @@ export const publicationDateText = (iso: string) => koreanDate(shiftDays(iso, -3
 
 export const LEGAL_CORRECTED_ON = '2026-12-25'
 
+// The note that added the reading of uploaded documents to sections 7 and 8. The day of its release, Korean time.
+export const LEGAL_DOCUMENT_READING_NOTED_ON = '2026-12-26'
+
 export const correctionDates = (correctedOn: string) => ({ published: koreanDate(correctedOn), applied: koreanDate(shiftDays(correctedOn, 30)) })
 
 export const effectiveDateText14 = (iso: string | null) => (iso ? koreanDate(iso) : '공개하고 30일 뒤')
